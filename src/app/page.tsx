@@ -316,7 +316,7 @@ export default function Home() {
                 priority
                 sizes="(max-width: 960px) 100vw, 640px"
               />
-              <figcaption className="fd-mono">Concept visualization · AI-generated · not a photograph of a built device</figcaption>
+              <figcaption className="fd-mono">Concept visualization · not a built device</figcaption>
             </figure>
           </div>
         </section>
@@ -400,7 +400,7 @@ export default function Home() {
                 <source src="/video/fd-snn-720p.mp4" type="video/mp4" />
               </video>
               <figcaption id="fd-snnfilm-cap" className="fd-mono">
-                Device images are AI-generated concept renderings, not built devices · Signal scenes are toy-simulation illustrations, not measured data · Hardware validation pending
+                Device images are concept renderings, not built devices · Signal scenes are toy-simulation illustrations, not measured data · Hardware validation pending
               </figcaption>
             </figure>
           </div>

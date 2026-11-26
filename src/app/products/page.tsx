@@ -32,7 +32,7 @@ export default function ProductsPage() {
             <h1 className="fd-h1 fd-h1-s">Concept Archive</h1>
             <p className="fd-lede">
               {PRODUCTS.length} hardware concept visualizations from FUJIE DENKO&apos;s exploratory phase, kept for
-              reference. They are AI-generated images, not photographs. None has been built or is in active
+              reference. None has been built or is in active
               development, none is for sale, and no specifications are claimed. Current work is on{" "}
               <Link href="/#development">electronic skin and embodied SNN research devices</Link>.
             </p>
@@ -59,7 +59,7 @@ export default function ProductsPage() {
                 <source src="/video/fd-promo-720p.mp4" type="video/mp4" />
               </video>
               <figcaption id="fd-film-cap" className="fd-mono">
-                All devices shown are AI-generated concept visualizations · Not built, not tested, not for sale
+                All devices shown are concept visualizations · Not built, not tested, not for sale
               </figcaption>
             </figure>
           </div>

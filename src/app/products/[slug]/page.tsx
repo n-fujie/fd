@@ -56,7 +56,7 @@ export default async function ProductPage({ params }: Props) {
           <article className="fd-pd">
             <figure className="fd-pd-img">
               <Image src={p.image} alt={p.alt} placeholder="blur" priority sizes="(max-width: 960px) 100vw, 720px" />
-              <figcaption className="fd-mono">Concept visualization · AI-generated · not a photograph</figcaption>
+              <figcaption className="fd-mono">Concept visualization · not a built device</figcaption>
             </figure>
 
             <div className="fd-pd-info">
