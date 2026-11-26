@@ -1,6 +1,7 @@
 /* ─── Brand facts ──────────────────────────────────────────────────────────
- * FUJIE DENKO: independent research & engineering in electronic skin and
- * embodied spiking neural networks (repositioned 2026-11-15).
+ * FUJIE DENKO: "Engineering the Conditions of Intelligence." Independent research &
+ * development initiative (identity updated 2026-11-26; e-skin / embodied SNN
+ * repositioning 2026-11-15). Publications are linked only when verified.
  * Keep every public claim inside what is true today: research stage, nothing
  * built or for sale, no customers, patents, staff, facilities, certifications,
  * funding, or performance figures. Label every result with its evidence level.
@@ -25,8 +26,9 @@ export const SELLER = {
 };
 
 export const NAV = [
-  { label: "Technology", href: "/#technology" },
-  { label: "Research", href: "/#research" },
+  { label: "Publications", href: "/#publications" },
+  { label: "Research", href: "/#technology" },
+  { label: "Projects", href: "/#research" },
   { label: "Development", href: "/#development" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },

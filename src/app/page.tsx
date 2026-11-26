@@ -9,9 +9,9 @@ import "./denko.css";
 import "./film.css";
 import "./research.css";
 
-const TITLE = "FUJIE DENKO | Embodied SNN & Electronic Skin Research";
+const TITLE = "FUJIE DENKO | Engineering the Conditions of Intelligence";
 const DESCRIPTION =
-  "FUJIE DENKO is an independent research and engineering initiative investigating tactile sensing, embodied spiking neural networks, and sensor reconfiguration.";
+  "FUJIE DENKO is an independent research and development initiative investigating the formation and transformation of intelligence through bodily operations, material systems, sensory networks, neural plasticity, physical computation, and environmental interaction.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -34,6 +34,32 @@ export const metadata: Metadata = {
   },
 };
 
+const CORE_RESEARCH = [
+  "Subtractive Developmental Engineering",
+  "Embodied Spiking Neural Networks",
+  "Whole-Body Electronic Skin",
+  "Physical Computing and Operational Subtraction",
+  "Developmental Robotics",
+  "Tensegrity Engineering and Whole-Body Control",
+  "Operational Energy Systems",
+  "Modular Observation Systems",
+  "Environmental and Spatial Systems",
+  "Human–Machine Systems",
+];
+
+/** Theoretical programmes the engineering work draws on. Linked only where a public resource is verified. */
+const FOUNDATION: { name: string; href?: string }[] = [
+  { name: "Operational Nihilism" },
+  { name: "Operational-Shape Realism" },
+  { name: "Xenoscience" },
+  { name: "Xenophysics" },
+  { name: "Xeno Ziran Simulator", href: "https://ziran-xeno-simulator.vercel.app/" },
+  { name: "Comparative Operational Morphology" },
+  { name: "Xeno-Lamarck" },
+  { name: "Operisma" },
+  { name: "Heterogeneous Human Operational Shapes" },
+];
+
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -43,13 +69,7 @@ const ORG_JSONLD = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/fd-logo.png`,
   email: CONTACT_EMAIL,
-  knowsAbout: [
-    "Embodied spiking neural networks",
-    "Electronic skin",
-    "Tactile sensing",
-    "Neuromorphic sensor interfaces",
-    "Sensor reconfiguration",
-  ],
+  knowsAbout: CORE_RESEARCH,
   sameAs: SOCIAL.map((s) => s.href),
   founder: {
     "@type": "Person",
@@ -60,16 +80,57 @@ const ORG_JSONLD = {
   ...(OPERATING_ENTITY_LEGAL_NAME ? { parentOrganization: { "@type": "Organization", name: OPERATING_ENTITY_LEGAL_NAME } } : {}),
 };
 
+/* ─── Publications. Only verified public links are attached. ─────────────── */
+const FEATURED = {
+  title:
+    "Operational Nihilism and Subtractive Neural Development: The Nine Bodily Practices, Sensorimotor Plasticity, and Embodied Spiking Neural Networks",
+  short: "Operational Nihilism and Subtractive Neural Development",
+  author: "Naoto Fujie",
+  org: "FUJIE DENKO Research / P/A Institute",
+  date: "November 26, 2026",
+  iso: "2026-11-26",
+  href: "https://philpapers.org/rec/FUJONA",
+  host: "PhilPapers",
+  summary: [
+    "Investigating how bodily operations may transform the conditions of neural development through sensory reorganization, motor economy, adaptive whole-body tension, and neural plasticity.",
+    "The study combines the nine bodily practices of Operational Nihilism with developmental robotics, synthetic sensorimotor experiments, embodied SNNs, and operational subtraction.",
+  ],
+};
+
+const PAPERS = [
+  {
+    title: "Operational Subtraction in Temporal Computing",
+    subtitle: "An Intervention-Based Benchmark for Learning, Observation, and Memory",
+    body: "Investigating the conditions under which learning rules, intermediate-state observation, memory, and computational mechanisms can be removed, relocated, or replaced.",
+  },
+  {
+    title: "Embodied Spiking Neural Networks Under Reconfiguration",
+    subtitle: "Research project FD-SNN R9",
+    body: "Investigating distributed sensing, neural intervention, real-time bodily control, and resource constraints across embodied computational systems.",
+  },
+];
+
+const ARTICLE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: FEATURED.title,
+  author: { "@type": "Person", name: FEATURED.author },
+  sourceOrganization: { "@type": "Organization", name: FEATURED.org },
+  datePublished: FEATURED.iso,
+  url: FEATURED.href,
+  abstract: FEATURED.summary.join(" "),
+};
+
 const img = (slug: string) => PRODUCTS.find((p) => p.slug === slug)!.image;
 
 /* ─── Evidence levels: every item on this page carries exactly one. ──────── */
 type Level = "theory" | "computed" | "records" | "proto" | "physical" | "open";
 const LEVELS: { id: Level; name: string; note: string }[] = [
-  { id: "theory", name: "Theoretical Research", note: "Stated as a model or design. No experiment yet." },
-  { id: "computed", name: "Computationally Tested", note: "Run in simulation or code against stated criteria." },
+  { id: "theory", name: "Theory / Proposed Experiment", note: "Stated as a model or experimental design. Not yet run." },
+  { id: "computed", name: "Synthetic Experiment", note: "Run in simulation or code against stated criteria. No physical hardware." },
   { id: "records", name: "Measured-Record Analysis", note: "Analysis of existing measured data recorded by others." },
-  { id: "proto", name: "Physical Prototype in Development", note: "Our own hardware being built." },
-  { id: "physical", name: "Physically Validated", note: "Measured on our own hardware against stated criteria." },
+  { id: "proto", name: "Hardware in Development", note: "Our own hardware being built." },
+  { id: "physical", name: "Implemented Hardware", note: "Built and measured on our own hardware against stated criteria." },
   { id: "open", name: "Unverified / Open Questions", note: "Not shown. Not claimed." },
 ];
 const levelName = (id: Level) => LEVELS.find((l) => l.id === id)!.name;
@@ -220,6 +281,7 @@ export default function Home() {
   return (
     <div className="fd-root">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_JSONLD) }} />
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />
@@ -229,23 +291,22 @@ export default function Home() {
         <section id="top" className="fd-shero" aria-labelledby="fd-hero-h">
           <div className="fd-wrap fd-shero-grid">
             <div className="fd-shero-copy">
-              <p className="fd-eyebrow fd-mono">FUJIE DENKO / 藤江電工 · Independent Research &amp; Engineering</p>
-              <h1 id="fd-hero-h" className="fd-h1">Embodied Intelligence, From the Sensor Up.</h1>
-              <p className="fd-hero-sub">
-                <span>Electronic Skin &amp; Embodied Spiking Neural Networks</span>
-              </p>
+              <p className="fd-eyebrow fd-mono">FUJIE DENKO / 藤江電工 · Independent Research &amp; Development</p>
+              <h1 id="fd-hero-h" className="fd-h1">Engineering the Conditions of Intelligence.</h1>
               <p className="fd-lede">
-                FUJIE DENKO is an independent research and engineering initiative investigating tactile sensing,
-                embodied spiking neural networks, and sensor reconfiguration.
-              </p>
-              <p className="fd-lede">
-                Our work connects theoretical research, computational experiments, and the development of physical
-                sensing prototypes.
+                FUJIE DENKO is an independent research and development initiative investigating the formation and
+                transformation of intelligence through bodily operations, material systems, sensory networks, neural
+                plasticity, physical computation, and environmental interaction.
               </p>
               <div className="fd-actions">
-                <a href="#research" className="fd-btn fd-btn-primary">Explore Research</a>
-                <a href={mailto(COLLAB_SUBJECT)} className="fd-btn fd-btn-ghost">Research Collaboration</a>
+                <a href="#publications" className="fd-btn fd-btn-primary">Latest Publication</a>
+                <a href="#technology" className="fd-btn fd-btn-ghost">Core Research</a>
               </div>
+              <a href={FEATURED.href} className="fd-hero-paper" target="_blank" rel="noopener noreferrer">
+                <span className="fd-mono fd-hero-paper-k">New paper · {FEATURED.date}</span>
+                <span className="fd-hero-paper-t">{FEATURED.short}</span>
+                <span className="fd-mono fd-hero-paper-l">Read on {FEATURED.host} <span aria-hidden="true">↗</span></span>
+              </a>
             </div>
             <figure className="fd-shero-img">
               <Image
@@ -260,35 +321,81 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── 01 Technology ─────────────────────────────────────────────── */}
-        <section id="technology" className="fd-section" aria-labelledby="fd-tech-h">
+        {/* ─── 01 Publications ───────────────────────────────────────────── */}
+        <section id="publications" className="fd-section" aria-labelledby="fd-pub-h">
           <div className="fd-wrap">
-            <p className="fd-label fd-mono">01 / TECHNOLOGY</p>
-            <h2 id="fd-tech-h" className="fd-h2">Research &amp; Technology</h2>
-            <ol className="fd-cards">
-              {TECH.map((t) => (
-                <li key={t.no} className="fd-card">
-                  <div className="fd-card-head fd-mono">
-                    <span className="fd-card-no">{t.no}</span>
-                  </div>
-                  <h3 className="fd-h3">{t.title}</h3>
-                  <p className="fd-card-body fd-card-lead">{t.lead}</p>
-                  <p className="fd-card-body">{t.body}</p>
-                  <ul className="fd-card-scope fd-mono" aria-label="Scope">
-                    {t.scope.map((s) => <li key={s}>{s}</li>)}
-                  </ul>
+            <p className="fd-label fd-mono">01 / PUBLICATIONS</p>
+            <h2 id="fd-pub-h" className="fd-h2">Research Publications</h2>
+            <article className="fd-paper" aria-labelledby="fd-paper-h">
+              <div className="fd-paper-meta fd-mono">
+                <span className="fd-paper-flag">Latest publication</span>
+                <span><time dateTime={FEATURED.iso}>{FEATURED.date}</time></span>
+                <span>{FEATURED.host}</span>
+              </div>
+              <div className="fd-paper-main">
+                <h3 id="fd-paper-h" className="fd-paper-h">{FEATURED.title}</h3>
+                <dl className="fd-paper-by">
+                  <div><dt className="fd-mono">Author</dt><dd>{FEATURED.author}</dd></div>
+                  <div><dt className="fd-mono">Research organization</dt><dd>{FEATURED.org}</dd></div>
+                </dl>
+                {FEATURED.summary.map((s) => <p key={s} className="fd-body">{s}</p>)}
+                <div className="fd-actions">
+                  <a href={FEATURED.href} className="fd-btn fd-btn-primary fd-btn-paper" target="_blank" rel="noopener noreferrer">
+                    Read Paper <span aria-hidden="true">↗</span>
+                  </a>
+                  <span className="fd-mono fd-paper-url">{FEATURED.href.replace("https://", "")}</span>
+                </div>
+              </div>
+            </article>
+            <ul className="fd-papers">
+              {PAPERS.map((p) => (
+                <li key={p.title} className="fd-paper-sm">
+                  <h3 className="fd-paper-sm-h">{p.title}</h3>
+                  <p className="fd-mono fd-paper-sm-sub">{p.subtitle}</p>
+                  <p className="fd-body">{p.body}</p>
+                  <p className="fd-mono fd-paper-sm-st">Public copy not yet linked</p>
                 </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ─── 02 Research direction ─────────────────────────────────────── */}
+        <section id="direction" className="fd-section fd-section-ink" aria-labelledby="fd-dir-h">
+          <div className="fd-wrap fd-dir">
+            <p className="fd-label fd-mono">02 / RESEARCH DIRECTION</p>
+            <h2 id="fd-dir-h" className="fd-dir-h">
+              From developing neural networks that control bodies to transforming the conditions of neural development
+              through bodily operations.
+            </h2>
+            <p className="fd-dir-body">
+              FUJIE DENKO investigates not only how artificial neural networks can be developed, but also the conditions
+              under which their operations can be reduced, reorganized, or replaced by alternative physical and
+              computational mechanisms.
+            </p>
+          </div>
+        </section>
+
+        {/* ─── 03 Core research (anchor kept as #technology) ─────────────── */}
+        <section id="technology" className="fd-section" aria-labelledby="fd-tech-h">
+          <div className="fd-wrap">
+            <p className="fd-label fd-mono">03 / CORE RESEARCH</p>
+            <h2 id="fd-tech-h" className="fd-h2">Core Research</h2>
+            <ol className="fd-core">
+              {CORE_RESEARCH.map((c, i) => (
+                <li key={c}><span className="fd-mono">{String(i + 1).padStart(2, "0")}</span>{c}</li>
+              ))}
             </ol>
+            <p className="fd-legend fd-mono">Current work in each area is labelled by evidence level in Research Projects and Methods below.</p>
           </div>
         </section>
 
         {/* ─── 02 Research ───────────────────────────────────────────────── */}
         <section id="research" className="fd-section fd-section-tint" aria-labelledby="fd-res-h">
           <div className="fd-wrap">
-            <p className="fd-label fd-mono">02 / RESEARCH</p>
+            <p className="fd-label fd-mono">04 / RESEARCH PROJECTS</p>
             <div className="fd-rhead">
-              <h2 id="fd-res-h" className="fd-h2">Research-Driven Engineering</h2>
+              <h2 id="fd-res-h" className="fd-h2">Research Projects</h2>
               <div>
                 <p className="fd-body">
                   Our development process begins with explicit theoretical models, reproducible computational
@@ -331,12 +438,12 @@ export default function Home() {
         {/* ─── 03 Development ────────────────────────────────────────────── */}
         <section id="development" className="fd-section" aria-labelledby="fd-dev-h">
           <div className="fd-wrap">
-            <p className="fd-label fd-mono">03 / DEVELOPMENT</p>
+            <p className="fd-label fd-mono">05 / DEVELOPMENT</p>
             <div className="fd-rhead">
               <h2 id="fd-dev-h" className="fd-h2">Experimental Hardware Development</h2>
               <p className="fd-body">
-                Three research devices are being designed to test the questions above. None has been built yet.
-                Images are concept visualizations, not photographs.
+                Three research devices are designed as proposed physical experiments. None has been built yet, so no
+                hardware is listed as implemented. Images are concept visualizations, not photographs of prototypes.
               </p>
             </div>
             <ul className="fd-devs">
@@ -371,7 +478,7 @@ export default function Home() {
         {/* ─── 04 Methods & evidence ─────────────────────────────────────── */}
         <section id="methods" className="fd-section fd-section-tint" aria-labelledby="fd-met-h">
           <div className="fd-wrap">
-            <p className="fd-label fd-mono">04 / EXPERIMENTAL METHODS</p>
+            <p className="fd-label fd-mono">06 / METHODS &amp; EVIDENCE</p>
             <h2 id="fd-met-h" className="fd-h2">From Theory to Physical Validation</h2>
             <ol className="fd-flow fd-mono" aria-label="Research method">
               {METHOD.map((m, i) => (
@@ -418,11 +525,36 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── 05 Collaboration ──────────────────────────────────────────── */}
-        <section id="collaboration" className="fd-section" aria-labelledby="fd-col-h">
+        {/* ─── 07 Research foundation ────────────────────────────────────── */}
+        <section id="foundation" className="fd-section" aria-labelledby="fd-fnd-h">
+          <div className="fd-wrap">
+            <p className="fd-label fd-mono">07 / RESEARCH FOUNDATION</p>
+            <div className="fd-rhead">
+              <h2 id="fd-fnd-h" className="fd-h2">Research Foundation</h2>
+              <p className="fd-body">
+                The engineering programme draws on the theoretical and computational work of Naoto Fujie, published
+                through P/A Institute and Plato Design Lab.
+              </p>
+            </div>
+            <ul className="fd-found">
+              {FOUNDATION.map((f) => (
+                <li key={f.name}>
+                  {f.href ? (
+                    <a href={f.href} target="_blank" rel="noopener noreferrer">{f.name} <span aria-hidden="true">↗</span></a>
+                  ) : (
+                    f.name
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ─── 08 Collaboration ──────────────────────────────────────────── */}
+        <section id="collaboration" className="fd-section fd-section-tint" aria-labelledby="fd-col-h">
           <div className="fd-wrap fd-collab">
             <div>
-              <p className="fd-label fd-mono">05 / COLLABORATION</p>
+              <p className="fd-label fd-mono">08 / COLLABORATION</p>
               <h2 id="fd-col-h" className="fd-h2">Research Collaboration &amp; Custom Development</h2>
               <p className="fd-body">
                 FUJIE DENKO welcomes research-oriented inquiries concerning embodied spiking systems, electronic skin,
@@ -452,18 +584,18 @@ export default function Home() {
         </section>
 
         {/* ─── 06 About ──────────────────────────────────────────────────── */}
-        <section id="about" className="fd-section fd-section-tint" aria-labelledby="fd-abt-h">
+        <section id="about" className="fd-section" aria-labelledby="fd-abt-h">
           <div className="fd-wrap fd-about">
             <div>
-              <p className="fd-label fd-mono">06 / ABOUT</p>
+              <p className="fd-label fd-mono">09 / ABOUT</p>
               <h2 id="fd-abt-h" className="fd-h2">Independent Research &amp; Engineering</h2>
               <p className="fd-body">
-                FUJIE DENKO conducts independent research at the intersection of tactile sensing, spiking
-                computation, and embodied systems.
+                FUJIE DENKO is an independent research and development initiative. It studies how intelligence forms
+                and changes through bodily operations, materials, sensing, neural plasticity, and physical computation.
               </p>
               <p className="fd-body">
                 Our work draws on the theoretical and experimental programmes of Naoto Fujie, including
-                operational-shape analysis, Total Observation, XenoSNN, and the Ziran System.
+                Operational Nihilism, Operational-Shape Realism, Xenoscience, and the Xeno Ziran Simulator.
               </p>
               <p className="fd-body">
                 Research publications, computational experiments, and hardware development are presented according
@@ -495,10 +627,10 @@ export default function Home() {
         </section>
 
         {/* ─── 07 Contact ────────────────────────────────────────────────── */}
-        <section id="contact" className="fd-section" aria-labelledby="fd-con-h">
+        <section id="contact" className="fd-section fd-section-tint" aria-labelledby="fd-con-h">
           <div className="fd-wrap fd-contact">
             <div>
-              <p className="fd-label fd-mono">07 / CONTACT</p>
+              <p className="fd-label fd-mono">10 / CONTACT</p>
               <h2 id="fd-con-h" className="fd-h2">Contact</h2>
               <p className="fd-body">
                 For collaborative research, experimental prototyping, or questions about our work, write to us. We

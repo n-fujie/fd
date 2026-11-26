@@ -11,7 +11,7 @@ export function AnnounceBar() {
   return (
     <div className="fd-announce">
       <div className="fd-wrap fd-mono">
-        Electronic skin &amp; embodied SNN research · Every result is labelled with its evidence level
+        New paper: Operational Nihilism and Subtractive Neural Development · Every result is labelled with its evidence level
       </div>
     </div>
   );
@@ -96,8 +96,8 @@ export function SiteFooter() {
       <div className="fd-wrap fd-footer-grid">
         <div className="fd-footer-brand">
           <p className="fd-footer-name">FUJIE DENKO</p>
-          <p>Embodied SNN &amp; Electronic Skin Research</p>
-          <p className="fd-mono fd-footer-meta">Independent Research &amp; Engineering · Tokyo, Japan</p>
+          <p>Engineering the Conditions of Intelligence</p>
+          <p className="fd-mono fd-footer-meta">Independent Research &amp; Development · Tokyo, Japan</p>
           {OPERATING_ENTITY_LEGAL_NAME && (
             <p className="fd-footer-meta">Operated by {OPERATING_ENTITY_LEGAL_NAME}</p>
           )}
@@ -106,10 +106,12 @@ export function SiteFooter() {
         <nav aria-label="Research" className="fd-footer-col">
           <p className="fd-mono fd-footer-h">Research</p>
           <ul>
-            <li><Link href="/#technology">Technology</Link></li>
-            <li><Link href="/#research">Research</Link></li>
+            <li><Link href="/#publications">Publications</Link></li>
+            <li><Link href="/#technology">Core research</Link></li>
+            <li><Link href="/#research">Research projects</Link></li>
             <li><Link href="/#development">Development</Link></li>
             <li><Link href="/#methods">Methods &amp; evidence</Link></li>
+            <li><Link href="/#foundation">Research foundation</Link></li>
           </ul>
         </nav>
         <nav aria-label="Company" className="fd-footer-col">
