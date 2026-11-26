@@ -390,6 +390,22 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ─── Film: Embodied SNN ────────────────────────────────────────── */}
+        <section id="film" className="fd-film" aria-labelledby="fd-snnfilm-h">
+          <div className="fd-wrap">
+            <p className="fd-label fd-mono">FILM / EMBODIED SNN</p>
+            <h2 id="fd-snnfilm-h" className="fd-film-h">Spikes, not frames.</h2>
+            <figure className="fd-film-frame">
+              <video controls muted playsInline preload="none" poster="/video/fd-snn-poster.jpg" aria-describedby="fd-snnfilm-cap">
+                <source src="/video/fd-snn-720p.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="fd-snnfilm-cap" className="fd-mono">
+                Device images are AI-generated concept renderings, not built devices · Signal scenes are toy-simulation illustrations, not measured data · Hardware validation pending
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         {/* ─── 02 Research ───────────────────────────────────────────────── */}
         <section id="research" className="fd-section fd-section-tint" aria-labelledby="fd-res-h">
           <div className="fd-wrap">
