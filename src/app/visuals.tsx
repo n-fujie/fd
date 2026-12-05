@@ -293,3 +293,41 @@ export function SomaDiagram({ label }: { label: string }) {
     </svg>
   );
 }
+
+/** Hub + four wired nodes on a common clock, with a shared event timeline (FD Observe placeholder). */
+export function ObserveDiagram({ label }: { label: string }) {
+  const nodes = ["TOUCH", "SNN SPIKES", "COMMAND", "JOINT"];
+  const ev = [[40, 62], [66, 92], [104, 120], [130, 156]];
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="fd-diag">
+      <rect width="480" height="320" fill="#F4F5F7" />
+      {nodes.map((n, i) => {
+        const y = 34 + i * 40;
+        return (
+          <g key={n}>
+            <rect x="24" y={y} width="62" height="24" rx="12" fill="#fff" stroke={INK} strokeWidth="1.3" />
+            <circle cx="55" cy={y + 12} r="2.5" fill={BLUE} />
+            <text x="94" y={y + 16} fontSize="9" fontFamily={MONO} fill={INK}>{`NODE ${i + 1} · ${n}`}</text>
+            <path d={`M86 ${y + 12} C170 ${y + 12} 190 112 238 112`} stroke={MID} fill="none" />
+          </g>
+        );
+      })}
+      <rect x="238" y="90" width="120" height="44" rx="10" fill="#fff" stroke={INK} strokeWidth="1.5" />
+      <text x="298" y="110" textAnchor="middle" fontSize="10" fontFamily={MONO} fill={INK}>OBSERVE HUB</text>
+      <text x="298" y="124" textAnchor="middle" fontSize="8" fontFamily={MONO} fill={BLUE}>COMMON CLOCK</text>
+      <path d="M358 112 H400" stroke={INK} />
+      <rect x="400" y="98" width="56" height="28" fill="#fff" stroke={INK} />
+      <text x="428" y="116" textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>PC</text>
+      <text x="24" y="214" fontSize="9" fontFamily={MONO} fill={MID}>UNIFIED TIMELINE</text>
+      {nodes.map((_, i) => (
+        <g key={i}>
+          <line x1="24" x2="456" y1={228 + i * 14} y2={228 + i * 14} stroke="#D5D8DE" />
+          {[ev[i][0], ev[i][1], ev[i][0] + 180, ev[i][1] + 190].map((x, k) => (
+            <line key={k} x1={x * 1.2 + 24} x2={x * 1.2 + 24} y1={222 + i * 14} y2={234 + i * 14} stroke={BLUE} strokeWidth="2" />
+          ))}
+        </g>
+      ))}
+      <text x="24" y="306" fontSize="10" fontFamily={MONO} fill={MID}>DIAGRAM · NOT A BUILT DEVICE · ORDER IN TIME IS NOT CAUSATION</text>
+    </svg>
+  );
+}
