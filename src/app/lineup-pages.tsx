@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Shell, PageHead, ContactCta, t } from "./corp";
 import { type Lang, path } from "./i18n";
 import { LINEUP, type LineupProduct } from "./lineup";
-import { SkinLayersDiagram, TouchDiagram } from "./visuals";
+import { SkinLayersDiagram, SnnCoreDiagram, TouchDiagram } from "./visuals";
 import { SITE_URL } from "./site";
 import "./lineup.css";
 
@@ -43,6 +43,8 @@ function ProductFigure({ lang, p, className, sizes, priority }: { lang: Lang; p:
       <figure className={className}>
         {p.slug === "fd-skin-01" ? (
           <SkinLayersDiagram label={t(lang, `Layer diagram of ${p.name}`, `${p.name}の層構造の模式図`)} />
+        ) : p.slug === "fd-snn-core" ? (
+          <SnnCoreDiagram label={t(lang, `Diagram of ${p.name} and its connected devices`, `${p.name}と接続機器の模式図`)} />
         ) : (
           <TouchDiagram label={t(lang, `Diagram of ${p.name}`, `${p.name}の模式図`)} />
         )}
@@ -200,6 +202,21 @@ export function LineupDetailPage({ lang, p }: { lang: Lang; p: LineupProduct }) 
               <thead><tr><th scope="col">{t(lang, "Layer", "層")}</th><th scope="col">{t(lang, "Component", "構成")}</th></tr></thead>
               <tbody>
                 {p.layers.map((l) => <tr key={l.layer.en}><th scope="row">{l.layer[lang]}</th><td>{l.part[lang]}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {p.software && (
+        <section className="fd-section" aria-labelledby="fd-lp-software">
+          <div className="fd-wrap">
+            <h2 id="fd-lp-software" className="fd-h2">{p.software.title[lang]}</h2>
+            <p className="fd-lede">{p.software.lede[lang]}</p>
+            <table className="fd-ltable">
+              <thead><tr><th scope="col">{t(lang, "Function", "機能")}</th><th scope="col">{t(lang, "What it does", "内容")}</th></tr></thead>
+              <tbody>
+                {p.software.items.map((f) => <tr key={f.name}><th scope="row">{f.name}</th><td>{f.d[lang]}</td></tr>)}
               </tbody>
             </table>
           </div>

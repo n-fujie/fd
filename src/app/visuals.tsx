@@ -239,3 +239,29 @@ export function SkinLayersDiagram({ label }: { label: string }) {
     </svg>
   );
 }
+
+/** Sensor → Event Bridge → SNN Core (8×8 activity matrix) → Response Node (FD-SNN Core placeholder). */
+export function SnnCoreDiagram({ label }: { label: string }) {
+  const lit = new Set([3, 9, 10, 18, 21, 27, 28, 36, 42, 45, 50, 54, 59]);
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="fd-diag">
+      <rect width="480" height="320" fill="#F4F5F7" />
+      <rect x="20" y="138" width="56" height="36" rx="6" fill={INK} />
+      <text x="48" y="194" textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>SENSOR</text>
+      <path d="M76 156 H104" stroke={MID} />
+      <rect x="104" y="140" width="72" height="32" rx="14" fill="#fff" stroke={INK} strokeWidth="1.3" />
+      <text x="140" y="194" textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>EVENT BRIDGE</text>
+      <path d="M176 156 H198" stroke={BLUE} strokeWidth="2" />
+      <rect x="198" y="76" width="160" height="160" rx="22" fill="#fff" stroke={INK} strokeWidth="1.5" />
+      {Array.from({ length: 64 }, (_, k) => (
+        <circle key={k} cx={222 + (k % 8) * 16} cy={100 + Math.floor(k / 8) * 16} r="3" fill={lit.has(k) ? BLUE : "#D5D8DE"} />
+      ))}
+      <text x="278" y="258" textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>SNN CORE · LIF · 8×8 ACTIVITY</text>
+      <path d="M358 156 H392" stroke={BLUE} strokeWidth="2" />
+      <rect x="392" y="140" width="64" height="32" rx="6" fill="#fff" stroke={INK} strokeWidth="1.3" />
+      <circle cx="424" cy="156" r="5" fill={BLUE} />
+      <text x="424" y="194" textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>RESPONSE</text>
+      <text x="20" y="306" fontSize="10" fontFamily={MONO} fill={MID}>DIAGRAM · NOT A BUILT DEVICE</text>
+    </svg>
+  );
+}

@@ -37,6 +37,7 @@ export type LineupProduct = {
   series?: { name: string; config: L; price: L }[];
   layers?: { layer: L; part: L }[];
   layersNote?: L;
+  software?: { title: L; lede: L; items: { name: string; d: L }[] };
   pending: L;
 };
 
@@ -429,6 +430,115 @@ export const LINEUP: LineupProduct[] = [
     pending: {
       en: "Demand, hardware performance, and manufacturing cost have not been verified. No prototype has been built yet.",
       ja: "需要、実機性能、製造原価は未検証です。試作機はまだ製作していません。",
+    },
+  },
+  {
+    slug: "fd-snn-core",
+    no: "005",
+    code: "FD-005",
+    name: "FD-SNN Core",
+    tagline: { en: "Miniature Neural Processing and Intervention System", ja: "超小型人工神経回路・観測介入端末" },
+    summary: {
+      en: "A small computer that processes spike signals from artificial sense organs and lets you operate on the configuration of a neural circuit, its firing activity, and the link between sensing and bodily response. Where Product 004 converts sensory signals, Product 005 processes them and generates bodily responses.",
+      ja: "人工感覚器官から取得した発火信号を処理し、神経回路の構成、発火活動、感覚と身体反応の接続を操作する小型コンピューターです。Product 004が感覚信号を変換する装置であるのに対し、005はその信号を処理し、身体反応を生成する装置です。",
+    },
+    stage: { en: "Product design concept", ja: "製品設計構想" },
+    targetPrice: { en: "¥29,800 unit · ¥39,800 full kit (target)", ja: "本体29,800円 · フルセット39,800円（目標）" },
+    imageAlt: { en: "Diagram of FD-SNN Core.", ja: "FD-SNN Coreの模式図。" },
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-005", ja: "FD-005" } },
+      { k: { en: "Target price (unit)", ja: "本体価格（目標）" }, v: { en: "¥29,800", ja: "29,800円" } },
+      { k: { en: "Target price (full kit)", ja: "フルセット価格（目標）" }, v: { en: "¥39,800", ja: "39,800円" } },
+      { k: { en: "Intended users", ja: "想定顧客" }, v: { en: "University engineering departments, SNN labs, robotics companies, AI developers, artificial-sense-organ researchers", ja: "大学工学部、SNN研究室、ロボット企業、AI開発者、人工感覚器官の研究者" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept", ja: "製品設計構想" } },
+    ],
+    kit: [
+      { item: { en: "FD-SNN Core", ja: "FD-SNN Core" }, qty: 1, role: { en: "Artificial neural-circuit processing", ja: "人工神経回路処理" } },
+      { item: { en: "FD Event Bridge", ja: "FD Event Bridge" }, qty: 1, role: { en: "Spike encoding of sensory signals", ja: "感覚信号の発火符号化" } },
+      { item: { en: "Ultra-thin tactile sensor", ja: "超薄型触覚センサー" }, qty: 1, role: { en: "Sensory input", ja: "感覚入力" } },
+      { item: { en: "FD Response Node", ja: "FD Response Node" }, qty: 1, role: { en: "Shows the circuit's output as light", ja: "神経回路の出力を光で表示" } },
+      { item: { en: "Small connection cables", ja: "小型接続ケーブル" }, qty: 2, role: { en: "Connecting the sensor and output node", ja: "センサー・出力端末接続" } },
+      { item: { en: "USB-C cables", ja: "USB-Cケーブル" }, qty: 2, role: { en: "Power and PC connection", ja: "給電・PC接続" } },
+      { item: { en: "FD Neural Studio", ja: "FD Neural Studio" }, qty: 1, role: { en: "Observing and intervening in the neural circuit", ja: "神経回路の観測・介入" } },
+      { item: { en: "SDK · experiment programs", ja: "SDK・実験プログラム" }, qty: 1, role: { en: "Building your own neural circuits", ja: "独自神経回路構築" } },
+    ],
+    specs: [
+      { k: { en: "Size", ja: "寸法" }, v: { en: "46 × 46 × 12 mm", ja: "46 × 46 × 12 mm" } },
+      { k: { en: "Weight", ja: "重量" }, v: { en: "25 g or less", ja: "25g以下" } },
+      { k: { en: "Processor (planned)", ja: "プロセッサー（予定）" }, v: { en: "RP2354A", ja: "RP2354A" } },
+      { k: { en: "Virtual neurons", ja: "仮想ニューロン数" }, v: { en: "64–128", ja: "64〜128" } },
+      { k: { en: "Synapses", ja: "シナプス数" }, v: { en: "Aiming for up to 4,096", ja: "最大4,096を目標" } },
+      { k: { en: "Neuron model", ja: "神経モデル" }, v: { en: "LIF", ja: "LIF" } },
+      { k: { en: "Interfaces", ja: "インターフェース" }, v: { en: "USB-C · digital I/O", ja: "USB-C・デジタル入出力" } },
+      { k: { en: "Firing display", ja: "発火表示" }, v: { en: "8 × 8 micro-LED matrix", ja: "8×8マイクロLEDマトリクス" } },
+      { k: { en: "Cooling", ja: "冷却" }, v: { en: "Fanless", ja: "ファンレス" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "Matte white, ceramic-like finish", ja: "セラミック調マットホワイト" } },
+    ],
+    specNotes: {
+      en: [
+        "Size, processing performance, the light mechanism, and software functions are unverified design targets.",
+        "In the first version the SNN runs as software on an existing general-purpose microcontroller. It is not a dedicated neuromorphic chip.",
+        "Exposed boards and large terminal blocks are not used. In the first version, Products 004 and 005 work together through a PC; direct communication without a PC is a later development target.",
+      ],
+      ja: [
+        "寸法、処理性能、発光機構、ソフトウェア機能は未検証の設計目標です。",
+        "初期製品では、既存の汎用マイコン上でSNNをソフトウェア実装します。専用ニューロモルフィック半導体ではありません。",
+        "むき出しの基板や大型端子台は使用しません。初期版では004と005をPC経由で連携させ、PCを介さない直接通信は次期開発対象とします。",
+      ],
+    },
+    software: {
+      title: { en: "FD Neural Studio", ja: "FD Neural Studio" },
+      lede: {
+        en: "FD Neural Studio is the dedicated software for FD-SNN Core. The main value of the product is meant to lie not only in the hardware but in software that operates directly on an artificial neural circuit. The 64 points of light on the unit give a simple view of circuit activity; detailed scientific measurement is done on the PC.",
+        ja: "FD Neural StudioはFD-SNN Core専用のソフトウェアです。本製品の主要な価値は、ハードウェアだけでなく、人工神経回路を直接操作できるソフトウェアに置きます。本体表面の64個の微小発光点は回路活動を簡易表示し、詳細な科学計測はPC側で行います。",
+      },
+      items: [
+        { name: "Neural Map", d: { en: "Shows the structure of the neural circuit", ja: "神経回路の構成表示" } },
+        { name: "Spike Monitor", d: { en: "Real-time observation of firing", ja: "リアルタイム発火観測" } },
+        { name: "Membrane View", d: { en: "Time series of membrane potentials", ja: "膜電位の時系列表示" } },
+        { name: "Neural Intervention", d: { en: "Stopping individual neurons and connections", ja: "ニューロン・結合の個別停止" } },
+        { name: "Subtraction Lab", d: { en: "Comparing function before and after subtraction", ja: "減算前後の機能比較" } },
+        { name: "Embodiment Mapping", d: { en: "Changing which sense organ maps to which part of the circuit", ja: "感覚器官と神経回路の対応変更" } },
+        { name: "Event Replay", d: { en: "Feeding recorded stimuli back in", ja: "記録した刺激の再入力" } },
+        { name: "Experiment Export", d: { en: "Exporting experiment data as CSV or JSON", ja: "実験データのCSV・JSON出力" } },
+      ],
+    },
+    uses: [
+      { t: { en: "Building artificial neural circuits", ja: "人工神経回路構築" }, d: { en: "Changing the configuration of neurons and synapses.", ja: "ニューロンとシナプスの構成を変更します。" } },
+      { t: { en: "Real-time observation", ja: "リアルタイム観測" }, d: { en: "Recording firing times and membrane potentials.", ja: "発火時刻・膜電位を記録します。" } },
+      { t: { en: "Neural intervention", ja: "神経介入" }, d: { en: "Stopping specific neurons or connections.", ja: "特定のニューロンや結合を停止します。" } },
+      { t: { en: "Neural subtraction", ja: "神経減算" }, d: { en: "Comparing which functions persist or fail when part of the circuit is stopped.", ja: "回路の一部を停止した際の機能保持・失効を比較します。" } },
+      { t: { en: "Artificial reflexes", ja: "人工反射" }, d: { en: "Generating local responses from sensory stimuli.", ja: "感覚刺激から局所的な反応を生成します。" } },
+      { t: { en: "Sensory substitution", ja: "感覚代替" }, d: { en: "Switching to a different sensory input.", ja: "異なる感覚入力へ切り替えます。" } },
+      { t: { en: "Local inference", ja: "局所推論" }, d: { en: "Small-scale classification without the cloud.", ja: "クラウドを使用しない小規模な識別処理を行います。" } },
+      { t: { en: "Connecting to a body", ja: "身体接続" }, d: { en: "Control-signal output to robots and artificial bodies.", ja: "ロボット・人工身体へ制御信号を出力します。" } },
+    ],
+    flow: {
+      en: ["Artificial sense organ (tactile sensor)", "FD Event Bridge: spike encoding", "PC link (first version)", "FD-SNN Core: LIF neural circuit", "Observation and intervention in FD Neural Studio", "FD Response Node · robot · artificial body"],
+      ja: ["人工感覚器官（触覚センサー）", "FD Event Bridge：発火符号化", "PC経由の連携（初期版）", "FD-SNN Core：LIF神経回路", "FD Neural Studioでの観測・介入", "FD Response Node・ロボット・人工身体"],
+    },
+    flowNote: {
+      en: "From a device that builds artificial neural circuits to a device for experimenting on the conditions under which their capacities arise.",
+      ja: "人工神経回路を構築する装置から、人工神経回路の能力成立条件を実験する装置へ。",
+    },
+    compareHead: {
+      left: { en: "Element", ja: "要素" },
+      right: { en: "What FD-SNN Core aims to integrate", ja: "FD-SNN Coreが統合を目指すもの" },
+    },
+    compare: [
+      { usual: { en: "Neuron models, firing observation, learning, visualization", ja: "神経モデル・発火観測・学習・可視化" }, ours: { en: "Already available in existing SNN development environments", ja: "既存のSNN開発環境にも存在する" } },
+      { usual: { en: "Physical sensors", ja: "物理センサー" }, ours: { en: "Real sensory input through FD Event Bridge", ja: "FD Event Bridge経由の実際の感覚入力" } },
+      { usual: { en: "Embedded computation", ja: "組み込み計算" }, ours: { en: "The circuit runs on a small fanless unit", ja: "小型・ファンレスの本体上で回路を実行" } },
+      { usual: { en: "External bodily response", ja: "外部身体反応" }, ours: { en: "Output to a response node, robots, and artificial bodies", ja: "出力端末・ロボット・人工身体への出力" } },
+      { usual: { en: "Neural-subtraction experiments", ja: "神経減算実験" }, ours: { en: "Stopping parts of the circuit and comparing what persists", ja: "回路の一部を停止し、保持される機能を比較" } },
+    ],
+    compareNote: {
+      en: "Existing SNN development environments already provide neuron models, firing observation, learning, and visualization. FD-SNN Core aims to integrate these with physical sensors, embedded computation, external bodily response, and neural-subtraction experiments — turning P/A Institute's research on observation, neural intervention, and heterogeneous embodiment into a small product that ordinary researchers and developers can use. It is not a dedicated neuromorphic chip, and its computation method and inference performance are not equivalent to neuromorphic processors. To justify its price over inexpensive general-purpose microcontrollers, the completeness of the software, experiment programs, and body-connection features is essential.",
+      ja: "既存のSNN開発環境にも、神経モデル、発火観測、学習、可視化の機能は存在します。FD-SNN Coreでは、これらに物理センサー、組み込み計算、外部身体反応、神経減算実験を統合することを目指し、P/A Instituteの観測・神経介入・異種身体化研究を、一般の研究者や開発者が扱える小型製品へ変換します。専用ニューロモルフィック半導体ではなく、計算方式や推論性能はニューロモルフィックプロセッサーと同等ではありません。安価な汎用マイコンとの価格差を正当化するには、専用ソフトウェア、実験プログラム、身体接続機能の完成度が不可欠です。",
+    },
+    pending: {
+      en: "Procurement quotes, market demand, processing performance, and manufacturing cost have not been verified. No prototype has been built yet.",
+      ja: "調達見積もり、市場需要、処理性能、製造原価は未検証です。試作機はまだ製作していません。",
     },
   },
 ];
