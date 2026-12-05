@@ -342,6 +342,95 @@ export const LINEUP: LineupProduct[] = [
       ja: "販売前に、通信性能、同期精度、電池の安全性、必要な無線認証などの検証が必要です。試作機はまだ製作していません。",
     },
   },
+  {
+    slug: "fd-event-bridge",
+    no: "004",
+    code: "FD-004",
+    name: "FD Event Bridge",
+    tagline: { en: "Ultra-Compact Neural Interface", ja: "超小型ニューラルインターフェース" },
+    summary: {
+      en: "An ultra-compact interface that connects existing sensors to artificial neural circuits. It is designed not as a laboratory instrument but as a common connecting part for artificial sense organs, to be built directly into robots, wearable devices, and spatial-UX installations.",
+      ja: "既存のセンサーを人工神経回路に接続する超小型インターフェースです。研究用計測器ではなく、ロボット、ウェアラブル機器、空間UX装置に直接組み込む人工感覚器官の共通接続部品として設計します。",
+    },
+    stage: { en: "Product design concept", ja: "製品設計構想" },
+    targetPrice: { en: "¥14,800 unit · ¥19,800 full set (target)", ja: "本体14,800円 · フルセット19,800円（目標）" },
+    imageAlt: {
+      en: "Diagram of FD Event Bridge.",
+      ja: "FD Event Bridgeの模式図。",
+    },
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-004", ja: "FD-004" } },
+      { k: { en: "Target price (unit)", ja: "本体価格（目標）" }, v: { en: "¥14,800", ja: "14,800円" } },
+      { k: { en: "Target price (full set)", ja: "フルセット価格（目標）" }, v: { en: "¥19,800", ja: "19,800円" } },
+      { k: { en: "Intended users", ja: "想定顧客" }, v: { en: "Robotics companies, research institutes, embedded-device developers", ja: "ロボット企業・研究機関・組み込み機器開発者" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept", ja: "製品設計構想" } },
+    ],
+    kit: [
+      { item: { en: "FD Event Bridge", ja: "FD Event Bridge" }, qty: 1, role: { en: "Signal acquisition and spike encoding", ja: "信号取得・発火符号化" } },
+      { item: { en: "Ultra-thin tactile sensor", ja: "超薄型触覚センサー" }, qty: 1, role: { en: "Contact and pressure input", ja: "接触・圧力の入力" } },
+      { item: { en: "Ultra-compact light sensor", ja: "超小型光センサー" }, qty: 1, role: { en: "Light input", ja: "光の入力" } },
+      { item: { en: "4-channel splitter cable", ja: "4チャンネル分岐ケーブル" }, qty: 1, role: { en: "Connecting up to four sensors", ja: "最大4センサーの接続" } },
+      { item: { en: "Low-profile mounting clip", ja: "薄型固定クリップ" }, qty: 1, role: { en: "Fixing the unit to equipment", ja: "機器への固定" } },
+      { item: { en: "USB-C cable", ja: "USB-Cケーブル" }, qty: 1, role: { en: "Communication and power", ja: "通信・給電" } },
+      { item: { en: "FD Neural Studio", ja: "FD Neural Studio" }, qty: 1, role: { en: "Software for settings, visualization, and recording", ja: "設定・可視化・記録用ソフトウェア" } },
+    ],
+    specs: [
+      { k: { en: "Unit size", ja: "本体寸法" }, v: { en: "45 × 22 × 8 mm", ja: "45 × 22 × 8 mm" } },
+      { k: { en: "Weight", ja: "重量" }, v: { en: "12 g or less", ja: "12g以下" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "Matte white, ceramic-like finish", ja: "セラミック調マットホワイト" } },
+      { k: { en: "Processor (planned)", ja: "プロセッサー（予定）" }, v: { en: "RP2354A", ja: "RP2354A" } },
+      { k: { en: "Sensory inputs", ja: "感覚入力" }, v: { en: "4 channels", ja: "4チャンネル" } },
+      { k: { en: "Sampling", ja: "サンプリング" }, v: { en: "1,000 Hz per channel", ja: "1,000 Hz／ch" } },
+      { k: { en: "Output", ja: "出力" }, v: { en: "Continuous signals · spike events", ja: "連続信号・発火イベント" } },
+      { k: { en: "Communication and power", ja: "通信・給電" }, v: { en: "USB-C", ja: "USB-C" } },
+      { k: { en: "Sensor connector", ja: "センサー端子" }, v: { en: "1 mm pitch, 6 pins", ja: "1mmピッチ・6極" } },
+      { k: { en: "Cooling", ja: "冷却" }, v: { en: "Fully fanless", ja: "完全ファンレス" } },
+    ],
+    specNotes: {
+      en: [
+        "Price and performance are design targets. Demand and hardware performance have not been verified.",
+        "The planned processor and small connectors are existing mass-produced parts; no custom chip is required.",
+      ],
+      ja: [
+        "価格・性能は設計目標です。需要と実機性能は未検証です。",
+        "予定しているプロセッサーや小型コネクターは既存の量産部品で、専用チップの開発を必要としません。",
+      ],
+    },
+    uses: [
+      { t: { en: "Real-time spike encoding", ja: "リアルタイム発火符号化" }, d: { en: "Signals from physical sensors are encoded into spike events as they arrive.", ja: "物理センサーの信号を、その場で発火イベントへ符号化します。" } },
+      { t: { en: "Reconfigurable sense organs", ja: "人工感覚器官の再構成" }, d: { en: "Artificial sense organs can be added, exchanged, or stopped.", ja: "人工感覚器官を追加・交換・停止できます。" } },
+      { t: { en: "Threshold and sensitivity control", ja: "閾値・感度の調整" }, d: { en: "Firing thresholds and sensory sensitivity can be changed.", ja: "発火閾値と感覚感度を変更できます。" } },
+      { t: { en: "Connection to robots, SNNs, and spatial UX", ja: "ロボット・SNN・空間UXへの接続" }, d: { en: "One connecting part for different destinations.", ja: "異なる接続先に共通の接続部品として使えます。" } },
+      { t: { en: "Raw data versus spikes", ja: "生データと発火の比較" }, d: { en: "Raw data and spike events are recorded together for comparison.", ja: "生データと発火イベントを同時に記録し、比較できます。" } },
+    ],
+    flow: {
+      en: ["Small physical sensors (touch, light, …)", "1 mm 6-pin sensor connector · up to 4 channels", "Sampling at 1,000 Hz per channel", "Spike encoding with adjustable threshold", "USB-C output: continuous signals and spike events", "Robot · SNN · spatial-UX system"],
+      ja: ["小型の物理センサー（触覚・光など）", "1mm・6極センサー端子 · 最大4チャンネル", "1,000 Hz／chでのサンプリング", "閾値可変の発火符号化", "USB-C出力：連続信号・発火イベント", "ロボット・SNN・空間UX装置"],
+    },
+    flowNote: {
+      en: "Connecting small sensors is enough to give an existing machine an input path into an artificial nervous system.",
+      ja: "小型センサーを接続するだけで、既存の機械に人工神経系への入力経路を追加できます。",
+    },
+    compareHead: {
+      left: { en: "Design element", ja: "設計要素" },
+      right: { en: "Value it provides", ja: "提供価値" },
+    },
+    compare: [
+      { usual: { en: "Ultra-compact, fanless body", ja: "超小型・ファンレス筐体" }, ours: { en: "Can be built directly into products, not only used on a lab bench", ja: "研究机上だけでなく製品に直接組み込める" } },
+      { usual: { en: "Common sensor connector", ja: "共通センサー端子" }, ours: { en: "Sense organs can be added, exchanged, or stopped", ja: "感覚器官の追加・交換・停止" } },
+      { usual: { en: "Programmable spike encoding", ja: "プログラム可能な発火符号化" }, ours: { en: "Control over sensitivity and firing", ja: "感度と発火の操作" } },
+      { usual: { en: "Continuous and spike output", ja: "連続信号と発火の同時出力" }, ours: { en: "Comparison and recording of both", ja: "両者の比較・記録" } },
+      { usual: { en: "Dedicated software", ja: "専用ソフトウェア" }, ours: { en: "Settings, visualization, and recording in one place", ja: "設定・可視化・記録を一つに" } },
+    ],
+    compareNote: {
+      en: "Spike encoding itself is an existing technique, and FD Event Bridge is not described as a world first. Its value is meant to lie in integrating these functions into one small connecting part together with dedicated software.",
+      ja: "発火符号化そのものは既存技術であり、FD Event Bridgeを「世界初」とは表記しません。これらの機能を一つの小型接続部品と専用ソフトウェアに統合することを、製品価値の中心に置きます。",
+    },
+    pending: {
+      en: "Demand, hardware performance, and manufacturing cost have not been verified. No prototype has been built yet.",
+      ja: "需要、実機性能、製造原価は未検証です。試作機はまだ製作していません。",
+    },
+  },
 ];
 
 export const getLineup = (slug: string) => LINEUP.find((p) => p.slug === slug);
