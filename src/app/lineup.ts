@@ -12,6 +12,7 @@ import skinImg from "../../public/lineup/fd-skin-01.webp";
 import benchImg from "../../public/lineup/fd-spike-bench.webp";
 import benchInternalImg from "../../public/lineup/fd-spike-bench-internal.webp";
 import benchConnImg from "../../public/lineup/fd-spike-bench-connection.webp";
+import somaElectrodesImg from "../../public/lineup/fd-soma-electrodes.webp";
 
 type L<T = string> = Record<Lang, T>;
 
@@ -693,6 +694,143 @@ export const LINEUP: LineupProduct[] = [
     pending: {
       en: "Demand research and parts quotations have not been carried out, and measurement accuracy has not been verified. No prototype has been built yet.",
       ja: "需要調査・部品見積もりは未実施で、測定精度も未検証です。試作機はまだ製作していません。",
+    },
+  },
+  {
+    slug: "fd-soma",
+    no: "007",
+    code: "FD-007",
+    name: "FD Soma",
+    tagline: { en: "Wearable Neuromorphic Body Interface", ja: "ウェアラブル型身体・人工神経接続端末" },
+    summary: {
+      en: "An ultra-compact wearable system that measures human muscle activity and body movement and connects them to artificial neural circuits, robots, and spatial interfaces. Rather than only recording body data like a smartwatch, it turns muscle activity itself into control input for external devices.",
+      ja: "人間の筋活動と身体運動を計測し、人工神経回路、ロボット、空間インターフェースに接続する超小型ウェアラブルシステムです。スマートウォッチのように身体情報を記録するだけではなく、筋活動そのものを外部機器への操作入力に変換します。",
+    },
+    stage: { en: "Product design concept · sales only after hardware validation", ja: "製品設計構想 · 販売開始は実機検証後" },
+    targetPrice: { en: "¥29,800 per unit · ¥49,800 dual-sensor kit (target)", ja: "単体29,800円 · フルセット49,800円（目標）" },
+    imageAlt: { en: "Diagram of FD Soma.", ja: "FD Somaの模式図。" },
+    gallery: [
+      {
+        image: somaElectrodesImg,
+        alt: { en: "Rendering of the underside of an FD Soma unit on a grey fabric band, with its three-pin connector, snap leads, and surface electrodes.", ja: "グレーの織物バンドに付いたFD Soma本体の裏面、3極端子、スナップ式リード、表面電極の完成予想図。" },
+        caption: { en: "Electrode connector detail · concept rendering · details may differ from the final design", ja: "電極端子の詳細 · 完成予想図 · 細部は最終設計と異なる場合があります" },
+      },
+    ],
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-007", ja: "FD-007" } },
+      { k: { en: "Target price (unit)", ja: "単体価格（目標）" }, v: { en: "¥29,800", ja: "29,800円" } },
+      { k: { en: "Target price (dual-sensor kit)", ja: "フルセット価格（目標）" }, v: { en: "¥49,800", ja: "49,800円" } },
+      { k: { en: "Scope of the first version", ja: "初期版の範囲" }, v: { en: "Non-invasive, measurement only — no electrical stimulation, diagnosis, or treatment", ja: "非侵襲・計測専用（電気刺激・診断・治療機能なし）" } },
+      { k: { en: "Initial market", ja: "初期の販売対象" }, v: { en: "Research and development use", ja: "研究開発用" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept · prototype validation pending", ja: "製品設計構想・試作検証前" } },
+    ],
+    kit: [
+      { item: { en: "FD Soma units", ja: "FD Soma本体" }, qty: 2, role: { en: "Muscle and motion measurement", ja: "筋活動・運動の計測" } },
+      { item: { en: "Fabric bands", ja: "装着用ファブリックバンド" }, qty: 2, role: { en: "Wearing on the body", ja: "身体への装着" } },
+      { item: { en: "Short three-electrode leads", ja: "3電極接続用の短型リード" }, qty: 2, role: { en: "Connecting electrodes", ja: "電極の接続" } },
+      { item: { en: "Replaceable surface EMG electrodes", ja: "交換式表面筋電電極" }, qty: 12, role: { en: "Skin contact", ja: "皮膚との接触" } },
+      { item: { en: "Dual charging dock", ja: "2連専用充電ドック" }, qty: 1, role: { en: "Charging both units", ja: "2台の充電" } },
+      { item: { en: "USB-C charging cable", ja: "USB-C充電ケーブル" }, qty: 1, role: { en: "Power for the dock", ja: "ドックへの給電" } },
+      { item: { en: "FD Neural Studio", ja: "FD Neural Studio" }, qty: 1, role: { en: "Observation and mapping", ja: "観測・対応設定" } },
+      { item: { en: "Python SDK · SNN experiment programs", ja: "Python SDK・SNN実験プログラム" }, qty: 1, role: { en: "Research use", ja: "研究利用" } },
+    ],
+    specs: [
+      { k: { en: "Unit size", ja: "本体寸法" }, v: { en: "44 × 28 × 10 mm", ja: "44 × 28 × 10 mm" } },
+      { k: { en: "Weight", ja: "重量" }, v: { en: "18 g or less per unit", ja: "18g以下／台" } },
+      { k: { en: "Sensors", ja: "センサー" }, v: { en: "Surface EMG (sEMG) · 6-axis IMU", ja: "表面筋電位（sEMG）・6軸IMU" } },
+      { k: { en: "EMG sampling", ja: "筋電サンプリング" }, v: { en: "2,000 Hz", ja: "2,000 Hz" } },
+      { k: { en: "Motion sampling", ja: "運動サンプリング" }, v: { en: "100–200 Hz", ja: "100〜200 Hz" } },
+      { k: { en: "Wireless", ja: "通信" }, v: { en: "Bluetooth Low Energy", ja: "Bluetooth Low Energy" } },
+      { k: { en: "Power", ja: "電源" }, v: { en: "Built-in rechargeable battery", ja: "内蔵充電式バッテリー" } },
+      { k: { en: "Continuous operation", ja: "連続稼働" }, v: { en: "Aiming for 8 hours", ja: "8時間を目標" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "Matte white, ceramic-like finish", ja: "セラミック調マットホワイト" } },
+      { k: { en: "Strap", ja: "装着部" }, v: { en: "Exchangeable grey woven band", ja: "交換式グレー織物バンド" } },
+    ],
+    specNotes: {
+      en: [
+        "All figures are design targets. Because it is worn directly on the body, wearability, weight, skin load, charging, and safety take priority over the specifications of conventional research equipment.",
+        "Measurement while charging is not allowed; while worn, the unit runs on battery and communicates wirelessly.",
+        "Two units on different muscles let you observe the relationship between activity in several body parts, not just a single muscle.",
+      ],
+      ja: [
+        "数値はすべて設計目標です。身体に直接装着するため、従来の研究装置よりも装着性、重量、皮膚への負担、充電機構、安全性を優先します。",
+        "充電中の計測は禁止し、装着中はバッテリー駆動・無線通信を基本とします。",
+        "2台を異なる筋肉に装着することで、単一の筋活動だけでなく、複数部位の活動関係を観測します。",
+      ],
+    },
+    tables: [
+      {
+        id: "internals",
+        title: { en: "Internal technology (planned)", ja: "内部技術（予定）" },
+        head: [{ en: "Part or circuit", ja: "部品・回路" }, { en: "Function", ja: "機能" }],
+        rows: [
+          { a: { en: "nRF52840", ja: "nRF52840" }, b: { en: "Wireless communication and embedded processing", ja: "無線通信・組み込み処理" } },
+          { a: { en: "ADS1292-class front end", ja: "ADS1292系" }, b: { en: "Acquiring weak biopotentials", ja: "微弱な生体電位の取得" } },
+          { a: { en: "6-axis MEMS IMU", ja: "6軸MEMS IMU" }, b: { en: "Measuring acceleration and rotation", ja: "加速度・回転の計測" } },
+          { a: { en: "Analog signal conditioning", ja: "アナログ信号処理回路" }, b: { en: "Amplifying and filtering EMG signals", ja: "筋電信号の増幅・フィルタリング" } },
+          { a: { en: "Spike encoder", ja: "発火エンコーダー" }, b: { en: "Event encoding of muscle activity", ja: "筋活動のイベント符号化" } },
+          { a: { en: "Rechargeable battery", ja: "充電式バッテリー" }, b: { en: "Wireless operation", ja: "無線稼働" } },
+          { a: { en: "Contact-quality check", ja: "接触品質確認機能" }, b: { en: "Assessing how well electrodes are attached", ja: "電極の装着状態の評価" } },
+        ],
+        note: {
+          en: "These are existing parts. The noise performance, bandwidth, and electrical safety needed for real EMG measurement will be verified after prototyping.",
+          ja: "いずれも既存の部品です。実際の筋電計測に必要なノイズ性能、帯域、電気安全性は試作後に検証します。",
+        },
+      },
+      {
+        id: "conditions",
+        title: { en: "Conditions for productization", ja: "製品化条件" },
+        head: [{ en: "Area", ja: "項目" }, { en: "What must be verified or decided", ja: "検証・決定事項" }],
+        rows: [
+          { a: { en: "Skin-contact materials", ja: "皮膚接触材料" }, b: { en: "Material safety of bands and electrodes", ja: "バンド・電極の材料安全性" } },
+          { a: { en: "Electrical safety", ja: "電気安全" }, b: { en: "Safety of a device worn on the body", ja: "身体装着機器としての安全性" } },
+          { a: { en: "Battery safety", ja: "バッテリー安全" }, b: { en: "Safe charging and operation", ja: "充電・使用時の安全性" } },
+          { a: { en: "Wireless certification", ja: "無線認証" }, b: { en: "Required radio certification", ja: "必要な無線認証の取得" } },
+          { a: { en: "Privacy of biosignals", ja: "生体信号のプライバシー" }, b: { en: "Protecting recorded body data", ja: "記録される身体データの保護" } },
+          { a: { en: "Scope", ja: "機能範囲" }, b: { en: "First version is non-invasive and measurement only", ja: "初期版は非侵襲・計測専用" } },
+        ],
+        note: {
+          en: "The first version has no electrical stimulation, diagnosis, or treatment functions and is not a medical device. Sales will begin only after hardware validation.",
+          ja: "初期版には電気刺激、診断、治療機能を搭載せず、医療機器ではありません。販売開始は実機検証後です。",
+        },
+      },
+    ],
+    uses: [
+      { t: { en: "Muscle Sensing", ja: "Muscle Sensing" }, d: { en: "Time-series measurement of muscle activity.", ja: "筋活動の時系列計測。" } },
+      { t: { en: "Motion Sensing", ja: "Motion Sensing" }, d: { en: "Measuring the movement of body parts.", ja: "身体部位の運動計測。" } },
+      { t: { en: "Gesture Control", ja: "Gesture Control" }, d: { en: "Gesture input from muscle activity.", ja: "筋活動によるジェスチャー入力。" } },
+      { t: { en: "Robotic Control", ja: "Robotic Control" }, d: { en: "Control commands to external robots.", ja: "外部ロボットへの操作指令。" } },
+      { t: { en: "Spatial UX", ja: "Spatial UX" }, d: { en: "Operating lighting, sound, and spatial devices.", ja: "照明・音響・空間端末の操作。" } },
+      { t: { en: "Neural Encoding", ja: "Neural Encoding" }, d: { en: "Converting EMG signals into SNN input.", ja: "筋電信号のSNN入力への変換。" } },
+      { t: { en: "Bodily Comparison", ja: "Bodily Comparison" }, d: { en: "Comparing how different body parts operate.", ja: "異なる身体部位の作動比較。" } },
+      { t: { en: "Subtractive Practice", ja: "Subtractive Practice" }, d: { en: "Research on subtracting and transforming body movement and muscle activity.", ja: "身体運動と筋活動の減算・変容研究。" } },
+    ],
+    flow: {
+      en: ["Forearm muscle activity and movement", "Surface electrodes · 6-axis IMU", "Amplification, filtering, spike encoding", "Bluetooth LE", "FD Neural Studio · SNN", "Cursor, lighting, robot hand"],
+      ja: ["前腕の筋活動・運動", "表面電極・6軸IMU", "増幅・フィルタリング・発火符号化", "Bluetooth LE", "FD Neural Studio・SNN", "カーソル・照明・ロボットハンド"],
+    },
+    flowNote: {
+      en: "For example, forearm muscle activity is used to control a PC cursor, lighting, or a robot hand. A single EMG channel cannot necessarily identify complex finger movements accurately, so the types of control and how well they can be distinguished will be decided by experiment.",
+      ja: "例えば、前腕の筋活動を入力として、PC上のカーソル、照明、ロボットハンドの動作を制御します。単一の筋電チャンネルで複雑な指の動きを正確に識別できるとは限らないため、操作の種類と識別能力は実験によって決定します。",
+    },
+    compareHead: {
+      left: { en: "Conventional wearables", ja: "従来型ウェアラブル" },
+      right: { en: "FD Soma development policy", ja: "FD Somaの開発方針" },
+    },
+    compare: [
+      { usual: { en: "Recording body activity", ja: "身体活動の記録" }, ours: { en: "Turning body activity into control input", ja: "身体活動を操作入力へ変換" } },
+      { usual: { en: "Fixed control scheme", ja: "固定された操作体系" }, ours: { en: "Remappable link between muscle activity and external devices", ja: "筋活動と外部機器の対応を再設定" } },
+      { usual: { en: "Visualizing health and exercise", ja: "健康・運動の可視化" }, ours: { en: "Connection to artificial neural circuits", ja: "人工神経回路との接続" } },
+      { usual: { en: "Vendor-specific functions", ja: "メーカー固有の機能" }, ours: { en: "Data export to external research environments", ja: "外部研究環境へのデータ出力" } },
+      { usual: { en: "Use by the human body alone", ja: "人体単独での利用" }, ours: { en: "Integration with robots and spatial equipment", ja: "ロボット・空間設備との統合" } },
+    ],
+    compareNote: {
+      en: "Devices that capture EMG and body movement together already exist, and processing EMG with SNNs to recognize gestures has already been reported in research. FD Soma does not claim measurement performance equal to research-grade EMG systems; it differentiates on the integrated design above and on ease of adoption as a body interface — from a wearable that measures the body to one that extends the body's operations into external space. It connects P/A Institute's work on heterogeneous embodiment, bodily pragmatism, and subtractive bodily practice to a concrete product. In future it is intended to connect with Fujie Denko's spatial-UX products, toward a body interface that needs no smartphone or physical buttons.",
+      ja: "筋電信号と身体運動を同時取得する装置は既に存在し、筋電信号をSNNで処理してジェスチャーを識別する研究も報告されています。FD Somaは研究用筋電計測システムと同等の測定性能を主張せず、上記の統合設計と、身体インターフェースとしての導入しやすさで差別化します。身体を計測するウェアラブルから、身体の作動を外部空間へ拡張するウェアラブルへ。P/A Instituteにおける異種身体化、身体プラグマティズム、減算的身体実践を具体的な製品へ接続します。将来的にはFujie Denkoの空間UX製品と接続し、スマートフォンや物理的な操作ボタンを介さない身体インターフェースへの展開を目指します。",
+    },
+    pending: {
+      en: "Performance, demand, and manufacturing cost specific to FD Soma have not been verified. No prototype has been built, and sales will start only after hardware validation. General-consumer use depends on finishing concrete applications such as lighting, music, and PC control.",
+      ja: "FD Soma固有の性能・需要・原価は未検証です。試作機はまだ製作しておらず、販売開始は実機検証後です。一般消費者向けの展開は、照明、音楽、PC操作などの具体的な用途の完成度に依存します。",
     },
   },
 ];

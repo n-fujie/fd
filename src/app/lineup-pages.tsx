@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Shell, PageHead, ContactCta, t } from "./corp";
 import { type Lang, path } from "./i18n";
 import { LINEUP, type LineupProduct } from "./lineup";
-import { SkinLayersDiagram, SnnCoreDiagram, TouchDiagram } from "./visuals";
+import { SkinLayersDiagram, SnnCoreDiagram, SomaDiagram, TouchDiagram } from "./visuals";
 import { SITE_URL } from "./site";
 import "./lineup.css";
 
@@ -43,6 +43,8 @@ function ProductFigure({ lang, p, className, sizes, priority }: { lang: Lang; p:
       <figure className={className}>
         {p.slug === "fd-skin-01" ? (
           <SkinLayersDiagram label={t(lang, `Layer diagram of ${p.name}`, `${p.name}の層構造の模式図`)} />
+        ) : p.slug === "fd-soma" ? (
+          <SomaDiagram label={t(lang, `Diagram of ${p.name} worn on the forearm`, `前腕に装着した${p.name}の模式図`)} />
         ) : p.slug === "fd-snn-core" ? (
           <SnnCoreDiagram label={t(lang, `Diagram of ${p.name} and its connected devices`, `${p.name}と接続機器の模式図`)} />
         ) : (

@@ -265,3 +265,31 @@ export function SnnCoreDiagram({ label }: { label: string }) {
     </svg>
   );
 }
+
+/** Two wearable units on a forearm band → BLE → SNN / robot / space (FD Soma placeholder). */
+export function SomaDiagram({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="fd-diag">
+      <rect width="480" height="320" fill="#F4F5F7" />
+      <path d="M24 196 C90 150 170 140 236 150" stroke={MID} strokeWidth="34" strokeLinecap="round" fill="none" opacity="0.25" />
+      {[[70, 150], [160, 134]].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x} y={y} width="56" height="36" rx="9" fill="#fff" stroke={INK} strokeWidth="1.4" />
+          <circle cx={x + 28} cy={y + 26} r="2.5" fill={BLUE} />
+          {[0, 1, 2].map((e) => <circle key={e} cx={x + 10 + e * 18} cy={y + 60} r="6" fill="#fff" stroke={MID} />)}
+          <text x={x + 28} y={y - 10} textAnchor="middle" fontSize="9" fontFamily={MONO} fill={INK}>{`SOMA ${i + 1}`}</text>
+        </g>
+      ))}
+      <text x="40" y="250" fontSize="9" fontFamily={MONO} fill={MID}>sEMG ELECTRODES · 6-AXIS IMU</text>
+      <path d="M250 152 C280 152 290 120 318 120" stroke={BLUE} strokeWidth="2" strokeDasharray="4 4" fill="none" />
+      <text x="262" y="112" fontSize="9" fontFamily={MONO} fill={BLUE}>BLE</text>
+      {["SNN · PC", "ROBOT", "SPATIAL UX"].map((n, i) => (
+        <g key={n}>
+          <rect x="318" y={78 + i * 48} width="132" height="32" fill="#fff" stroke={INK} strokeWidth="1.3" />
+          <text x="384" y={98 + i * 48} textAnchor="middle" fontSize="10" fontFamily={MONO} fill={INK}>{n}</text>
+        </g>
+      ))}
+      <text x="24" y="306" fontSize="10" fontFamily={MONO} fill={MID}>DIAGRAM · NOT A BUILT DEVICE · NON-INVASIVE, MEASUREMENT ONLY</text>
+    </svg>
+  );
+}
