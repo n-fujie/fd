@@ -3,38 +3,47 @@ import Link from "next/link";
 import fdMark from "../../public/fd-mark.png";
 import MobileMenu from "./MobileMenu";
 import "./social.css";
-import { NAV, OPERATING_ENTITY_LEGAL_NAME, PLATO_SITE, CONTACT_EMAIL, LEGAL_PATH, UPDATES_SUBJECT, COLLAB_SUBJECT, SOCIAL, mailto } from "./site";
+import { CONTACT_EMAIL, LEGAL_PATH, UPDATES_SUBJECT, SOCIAL, SELLER, PA_INSTITUTE, mailto } from "./site";
+import { type Lang, NAV_LABEL, nav, path } from "./i18n";
+import { IDENTITY } from "./content";
 import { STAGE_LABEL, categoryName, isPurchasable, type Product, type Stage } from "./catalog";
 
-/** Site-wide notice: research stage, every result labelled. */
-export function AnnounceBar() {
+/** Site-wide notice: latest publication. */
+export function AnnounceBar({ lang = "en" }: { lang?: Lang }) {
   return (
     <div className="fd-announce">
       <div className="fd-wrap fd-mono">
-        New paper: Operational Nihilism and Subtractive Neural Development · Every result is labelled with its evidence level
+        <Link href={`${path(lang, "research")}#publications`}>
+          {lang === "ja" ? "新論文" : "New paper"}: Operational Nihilism and Subtractive Neural Development →
+        </Link>
       </div>
     </div>
   );
 }
 
-export function SiteHeader() {
+/** Header. `alt` is the same page in the other language (English-only pages fall back to the Japanese home). */
+export function SiteHeader({ lang = "en", alt }: { lang?: Lang; alt?: string }) {
+  const items = nav(lang);
+  const other = alt ?? (lang === "en" ? "/ja" : "/");
   return (
     <header className="fd-header">
       <div className="fd-wrap fd-header-inner">
-        <Link href="/" className="fd-brand" aria-label="FUJIE DENKO — home">
+        <Link href={path(lang, "home")} className="fd-brand" aria-label={lang === "ja" ? "Fujie Denko ホーム" : "Fujie Denko — home"}>
           <Image src={fdMark} alt="" className="fd-brand-mark" priority sizes="56px" />
           <span className="fd-brand-word">FUJIE DENKO</span>
         </Link>
-        <nav aria-label="FUJIE DENKO" className="fd-nav">
+        <nav aria-label={lang === "ja" ? "メインメニュー" : "Main"} className="fd-nav">
           <ul>
-            {NAV.map((n) => (
+            {items.map((n) => (
               <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
             ))}
           </ul>
         </nav>
         <div className="fd-header-cta">
-          <a href={mailto(COLLAB_SUBJECT)} className="fd-btn fd-btn-primary fd-btn-sm">Collaborate</a>
-          <MobileMenu items={NAV} />
+          <a href={other} className="fd-lang" hrefLang={lang === "en" ? "ja" : "en"} lang={lang === "en" ? "ja" : "en"}>
+            {lang === "en" ? "日本語" : "English"}
+          </a>
+          <MobileMenu items={[...items, { label: lang === "en" ? "日本語" : "English", href: other }]} label={lang === "ja" ? "メニュー" : "Menu"} />
         </div>
       </div>
     </header>
@@ -42,16 +51,21 @@ export function SiteHeader() {
 }
 
 /** Research-updates band shown above the footer. */
-export function UpdatesBand() {
+export function UpdatesBand({ lang = "en" }: { lang?: Lang }) {
+  const ja = lang === "ja";
   return (
     <section className="fd-updband" aria-labelledby="fd-upd-h">
       <div className="fd-wrap fd-updband-inner">
         <div>
-          <h2 id="fd-upd-h" className="fd-h2s">Follow the research</h2>
-          <p>Research notes, experiment status, and prototype progress, posted as they happen. Follow @fujiedenko or ask to be told by email.</p>
+          <h2 id="fd-upd-h" className="fd-h2s">{ja ? "研究開発の最新情報" : "Follow the research"}</h2>
+          <p>
+            {ja
+              ? "研究ノート、実験の進捗、論文の公開をお知らせします。@fujiedenko をフォローするか、メールでお申し込みください。"
+              : "Research notes, experiment status, and publications, posted as they happen. Follow @fujiedenko or ask to be told by email."}
+          </p>
           <SocialLinks className="fd-social-band" />
         </div>
-        <a href={mailto(UPDATES_SUBJECT)} className="fd-btn fd-btn-invert">Get updates</a>
+        <a href={mailto(UPDATES_SUBJECT)} className="fd-btn fd-btn-invert">{ja ? "メールで受け取る" : "Get updates"}</a>
       </div>
     </section>
   );
@@ -90,55 +104,53 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
+  const ja = lang === "ja";
+  const L = NAV_LABEL[lang];
   return (
     <footer className="fd-footer">
       <div className="fd-wrap fd-footer-grid">
         <div className="fd-footer-brand">
           <p className="fd-footer-name">FUJIE DENKO</p>
-          <p>Engineering the Conditions of Intelligence</p>
-          <p className="fd-mono fd-footer-meta">Independent Research &amp; Development · Tokyo, Japan</p>
-          {OPERATING_ENTITY_LEGAL_NAME && (
-            <p className="fd-footer-meta">Operated by {OPERATING_ENTITY_LEGAL_NAME}</p>
-          )}
+          <p>{IDENTITY[lang]}</p>
+          <p className="fd-footer-meta">
+            {ja
+              ? `Fujie Denko（藤江電工）は${SELLER.name}が運営するブランドです。`
+              : `Fujie Denko (藤江電工) is a brand operated by ${SELLER.nameEn} (${SELLER.name}).`}
+          </p>
+          <p className="fd-mono fd-footer-meta">{ja ? "東京都世田谷区" : "Setagaya, Tokyo, Japan"}</p>
           <SocialLinks className="fd-social-footer" />
         </div>
-        <nav aria-label="Research" className="fd-footer-col">
-          <p className="fd-mono fd-footer-h">Research</p>
+        <nav aria-label={ja ? "企業情報" : "Company"} className="fd-footer-col">
+          <p className="fd-mono fd-footer-h">{ja ? "企業情報" : "Company"}</p>
           <ul>
-            <li><Link href="/#publications">Publications</Link></li>
-            <li><Link href="/#technology">Core research</Link></li>
-            <li><Link href="/#research">Research projects</Link></li>
-            <li><Link href="/#development">Development</Link></li>
-            <li><Link href="/#methods">Methods &amp; evidence</Link></li>
-            <li><Link href="/#foundation">Research foundation</Link></li>
+            {(["technology", "research", "commercialization", "partnerships", "about"] as const).map((k) => (
+              <li key={k}><Link href={path(lang, k)}>{L[k]}</Link></li>
+            ))}
           </ul>
         </nav>
-        <nav aria-label="Company" className="fd-footer-col">
-          <p className="fd-mono fd-footer-h">Company</p>
+        <nav aria-label={ja ? "資料" : "Resources"} className="fd-footer-col">
+          <p className="fd-mono fd-footer-h">{ja ? "資料" : "Resources"}</p>
           <ul>
-            <li><Link href="/#collaboration">Collaboration</Link></li>
-            <li><Link href="/#about">About</Link></li>
-            <li><Link href="/products">Concept archive</Link></li>
-            <li><a href={PLATO_SITE}>Plato Design Lab</a></li>
+            <li><Link href={`${path(lang, "research")}#publications`}>{ja ? "論文" : "Publications"}</Link></li>
+            <li><Link href="/products">{ja ? "コンセプト・アーカイブ（英語）" : "Concept archive"}</Link></li>
+            <li><a href={PA_INSTITUTE.href}>P/A Institute ↗</a></li>
           </ul>
         </nav>
-        <nav aria-label="Contact" className="fd-footer-col">
-          <p className="fd-mono fd-footer-h">Contact</p>
+        <nav aria-label={ja ? "お問い合わせ" : "Contact"} className="fd-footer-col">
+          <p className="fd-mono fd-footer-h">{L.contact}</p>
           <ul>
-            <li><a href={mailto(COLLAB_SUBJECT)}>Research collaboration</a></li>
-            <li><a href={mailto(UPDATES_SUBJECT)}>Research updates</a></li>
+            <li><Link href={path(lang, "contact")}>{ja ? "お問い合わせフォーム" : "Contact form"}</Link></li>
             <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
           </ul>
         </nav>
       </div>
       <div className="fd-wrap fd-footer-base fd-mono">
-        <span>© 2026 FUJIE DENKO</span>
+        <span>© 2026 {SELLER.nameEn}</span>
         <span className="fd-footer-legal">
-          <Link href={LEGAL_PATH}>Legal notice</Link>
-          <Link href="/terms">Terms of sale</Link>
-          <Link href="/privacy">Privacy</Link>
-          <span>Research stage</span>
+          <Link href={LEGAL_PATH}>{ja ? "特定商取引法に基づく表記" : "Legal notice"}</Link>
+          <Link href="/terms">{ja ? "販売条件" : "Terms of sale"}</Link>
+          <Link href="/privacy">{ja ? "プライバシー" : "Privacy"}</Link>
         </span>
       </div>
     </footer>

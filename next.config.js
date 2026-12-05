@@ -15,7 +15,11 @@ const csp = [
 module.exports = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/tokushoho", destination: "/legal", permanent: true }];
+    return [
+      { source: "/tokushoho", destination: "/legal", permanent: true },
+      { source: "/opengraph-image", destination: "/og-image.png", permanent: true },
+      { source: "/twitter-image", destination: "/og-image.png", permanent: true },
+    ];
   },
   async headers() {
     return [

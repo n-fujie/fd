@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AnnounceBar, SiteHeader, SiteFooter } from "../chrome";
-import { CONTACT_EMAIL, SELLER, SITE_URL, LEGAL_PATH } from "../site";
-import "../denko.css";
+import { AnnounceBar, SiteHeader, SiteFooter } from "@/app/chrome";
+import { CONTACT_EMAIL, SELLER, SITE_URL, LEGAL_PATH } from "@/app/site";
+import "@/app/denko.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Legal Notice | FUJIE DENKO" },

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AnnounceBar, SiteHeader, SiteFooter } from "../../chrome";
-import { CONTACT_EMAIL, mailto } from "../../site";
-import "../../denko.css";
+import { AnnounceBar, SiteHeader, SiteFooter } from "@/app/chrome";
+import { CONTACT_EMAIL, mailto } from "@/app/site";
+import "@/app/denko.css";
 
 /* Destination of the Stripe Payment Link confirmation redirect.
  * Set manually in Stripe: https://fujiedenko.platodesignlab.com/order/thanks */

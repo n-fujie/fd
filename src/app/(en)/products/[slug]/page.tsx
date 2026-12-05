@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AnnounceBar, SiteHeader, SiteFooter, ProductGrid, StageBadge, PriceLine, UpdatesBand } from "../../chrome";
-import { PRODUCTS, STAGE_NOTE, categoryName, getProduct, isPurchasable, stripeUrl } from "../../catalog";
-import { SITE_URL, LEGAL_PATH, mailto } from "../../site";
-import "../../denko.css";
+import { AnnounceBar, SiteHeader, SiteFooter, ProductGrid, StageBadge, PriceLine, UpdatesBand } from "@/app/chrome";
+import { PRODUCTS, STAGE_NOTE, categoryName, getProduct, isPurchasable, stripeUrl } from "@/app/catalog";
+import { SITE_URL, LEGAL_PATH, mailto } from "@/app/site";
+import "@/app/denko.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: Props) {
                       Archived concept from FUJIE DENKO&apos;s exploratory phase. It is not in active development.
                       Current work focuses on electronic skin and embodied SNN research devices.
                     </p>
-                    <Link href="/#development" className="fd-btn fd-btn-primary fd-btn-block">See current development</Link>
+                    <Link href="/research#development" className="fd-btn fd-btn-primary fd-btn-block">See current development</Link>
                   </>
                 )}
                 <a href={mailto(`Question: ${p.name} (${p.ref})`)} className="fd-btn fd-btn-ghost fd-btn-block">
@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="fd-faq">
               <details>
                 <summary>Is this being developed?</summary>
-                <p>No. It is an archived concept visualization. FUJIE DENKO&apos;s current development is limited to the research devices listed under <Link href="/#development">Development</Link>.</p>
+                <p>No. It is an archived concept visualization. FUJIE DENKO&apos;s current development is limited to the research devices listed under <Link href="/research#development">Development</Link>.</p>
               </details>
               <details>
                 <summary>Can I buy this?</summary>
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: Props) {
               </details>
               <details>
                 <summary>Can I discuss a similar system?</summary>
-                <p>Yes. Research collaboration and custom sensing development are described under <Link href="/#collaboration">Collaboration</Link>.</p>
+                <p>Yes. Research collaboration and custom sensing development are described under <Link href="/partnerships">Partnerships</Link>.</p>
               </details>
             </div>
           </div>

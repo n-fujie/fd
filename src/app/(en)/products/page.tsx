@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AnnounceBar, SiteHeader, SiteFooter, ProductGrid, UpdatesBand } from "../chrome";
-import { CATEGORIES, PRODUCTS, productsIn } from "../catalog";
-import { SITE_URL } from "../site";
-import "../denko.css";
-import "../film.css";
+import { AnnounceBar, SiteHeader, SiteFooter, ProductGrid, UpdatesBand } from "@/app/chrome";
+import { CATEGORIES, PRODUCTS, productsIn } from "@/app/catalog";
+import { SITE_URL } from "@/app/site";
+import "@/app/denko.css";
+import "@/app/film.css";
 
 const TITLE = "Concept Archive | FUJIE DENKO";
 const DESCRIPTION =
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/products` },
-  openGraph: { type: "website", url: `${SITE_URL}/products`, siteName: "FUJIE DENKO", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", url: `${SITE_URL}/products`, siteName: "FUJIE DENKO", title: TITLE, description: DESCRIPTION, images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
 };
 
 export default function ProductsPage() {
@@ -34,7 +34,7 @@ export default function ProductsPage() {
               {PRODUCTS.length} hardware concept visualizations from FUJIE DENKO&apos;s exploratory phase, kept for
               reference. None has been built or is in active
               development, none is for sale, and no specifications are claimed. Current work is on{" "}
-              <Link href="/#development">electronic skin and embodied SNN research devices</Link>.
+              <Link href="/research#development">electronic skin and embodied SNN research devices</Link>.
             </p>
             <ul className="fd-chips" aria-label="Categories">
               {CATEGORIES.map((c) => (
@@ -60,6 +60,23 @@ export default function ProductsPage() {
               </video>
               <figcaption id="fd-film-cap" className="fd-mono">
                 All devices shown are concept visualizations · Not built, not tested, not for sale
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="snn-film" className="fd-ssection" aria-labelledby="fd-snnfilm-h">
+          <div className="fd-wrap">
+            <div className="fd-shead">
+              <h2 id="fd-snnfilm-h" className="fd-h2s">Embodied SNN film</h2>
+              <p className="fd-shead-sub">Spikes, not frames. A 60-second research film on event encoding and spiking neurons.</p>
+            </div>
+            <figure className="fd-film-frame">
+              <video controls muted playsInline preload="none" poster="/video/fd-snn-poster.jpg" aria-describedby="fd-snnfilm-cap">
+                <source src="/video/fd-snn-720p.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="fd-snnfilm-cap" className="fd-mono">
+                Device images are concept renderings, not built devices · Signal scenes are toy-simulation illustrations, not measured data · Hardware validation pending
               </figcaption>
             </figure>
           </div>

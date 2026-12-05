@@ -5,15 +5,15 @@ import { useRef } from "react";
 type Item = { label: string; href: string };
 
 /** Native <details> disclosure; the only script closes it after a link is chosen. */
-export default function MobileMenu({ items }: { items: Item[] }) {
+export default function MobileMenu({ items, label = "Menu" }: { items: Item[]; label?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   return (
     <details className="fd-menu" ref={ref}>
-      <summary aria-label="Menu">
-        <span className="fd-menu-label">Menu</span>
+      <summary aria-label={label}>
+        <span className="fd-menu-label">{label}</span>
         <span className="fd-menu-icon" aria-hidden="true" />
       </summary>
-      <nav aria-label="FUJIE DENKO mobile">
+      <nav aria-label={label}>
         <ul>
           {items.map((n) => (
             <li key={n.href}>

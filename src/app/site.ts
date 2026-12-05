@@ -1,7 +1,9 @@
 /* ─── Brand facts ──────────────────────────────────────────────────────────
- * FUJIE DENKO: "Engineering the Conditions of Intelligence." Independent research &
- * development initiative (identity updated 2026-11-26; e-skin / embodied SNN
- * repositioning 2026-11-15). Publications are linked only when verified.
+ * Fujie Denko: deep-tech development and commercialization in neuromorphic
+ * engineering, bioelectronics, and heterogeneous neural systems (2026-12-05;
+ * earlier identities 2026-11-15, 2026-11-26). Brand of Godo Kaisha TERRA.
+ * Publications are linked only when verified. Every business activity carries
+ * a status (current / R&D concept / future plan).
  * Keep every public claim inside what is true today: research stage, nothing
  * built or for sale, no customers, patents, staff, facilities, certifications,
  * funding, or performance figures. Label every result with its evidence level.
@@ -25,14 +27,8 @@ export const SELLER = {
   addressEn: "Daita 5-chome, Setagaya-ku, Tokyo, Japan",
 };
 
-export const NAV = [
-  { label: "Publications", href: "/#publications" },
-  { label: "Research", href: "/#technology" },
-  { label: "Projects", href: "/#research" },
-  { label: "Development", href: "/#development" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-];
+/** P/A Institute is presented on Naoto Fujie's research website. */
+export const PA_INSTITUTE = { name: "P/A Institute", href: "https://www.platodesignlab.com/" };
 
 export const LEGAL_PATH = "/legal";
 

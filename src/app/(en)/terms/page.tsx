@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalDoc, type LegalSection } from "../legal-doc";
-import { CONTACT_EMAIL, SELLER, SITE_URL } from "../site";
-import "../denko.css";
+import { LegalDoc, type LegalSection } from "@/app/legal-doc";
+import { CONTACT_EMAIL, SELLER, SITE_URL } from "@/app/site";
+import "@/app/denko.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Terms of Sale | FUJIE DENKO" },

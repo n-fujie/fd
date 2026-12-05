@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalDoc, type LegalSection } from "../legal-doc";
-import { CONTACT_EMAIL, SELLER, SITE_URL } from "../site";
-import "../denko.css";
+import { LegalDoc, type LegalSection } from "@/app/legal-doc";
+import { CONTACT_EMAIL, SELLER, SITE_URL } from "@/app/site";
+import "@/app/denko.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | FUJIE DENKO" },
@@ -10,14 +10,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
-const UPDATED = "13 November 2026";
+const UPDATED = "5 December 2026";
 const email = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 /* Section order follows common store privacy policies (collection, minors,
  * sharing, advertising, use, lawful basis, retention, automated decisions,
  * rights, GDPR, CCPA, cookies, Do Not Track, changes, contact), with service
  * providers listed by purpose. All wording is our own. Facts relied on:
- * - no cookies, analytics, forms, or browser storage;
+ * - no cookies, analytics, or browser storage; the contact form only opens the
+ *   visitor's email app (mailto) and transmits nothing itself;
  * - hosting is Vercel; contact is by email (iCloud Mail);
  * - checkout is Stripe Payment Links (Stripe collects card data; we never see it).
  * If any of these change, update this page first. */
@@ -41,7 +42,9 @@ const SECTIONS: LegalSection[] = [
         <ul>
           <li>
             <strong>When you email us</strong> (including &ldquo;Get updates&rdquo; and &ldquo;Notify me&rdquo;
-            requests): your email address, your name if you give it, and the content of your message.
+            requests): your email address, your name if you give it, and the content of your message. The
+            contact form on our Contact page does not send or store anything itself: it opens your own email app
+            with the message filled in, and the data reaches us only if you send that email.
           </li>
           <li>
             <strong>When you place an order</strong>: name, email address, shipping and billing address, phone
