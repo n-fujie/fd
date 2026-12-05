@@ -18,7 +18,7 @@ import "./research.css";
 import "./film.css";
 import "./corp.css";
 
-const t = (lang: Lang, en: string, ja: string) => (lang === "ja" ? ja : en);
+export const t = (lang: Lang, en: string, ja: string) => (lang === "ja" ? ja : en);
 
 /* ─── Metadata ──────────────────────────────────────────────────────────── */
 const TITLES: Record<PageKey, [string, string]> = {
@@ -27,6 +27,7 @@ const TITLES: Record<PageKey, [string, string]> = {
     "Fujie Denko（藤江電工）| ニューロモルフィック工学・生体電子工学・異種神経システム",
   ],
   technology: ["Technology Domains | Fujie Denko", "技術領域 | Fujie Denko（藤江電工）"],
+  lineup: ["Products in Development | Fujie Denko", "製品開発 | Fujie Denko（藤江電工）"],
   research: ["Research and Development | Fujie Denko", "研究開発 | Fujie Denko（藤江電工）"],
   commercialization: ["Commercialization | Fujie Denko", "事業化 | Fujie Denko（藤江電工）"],
   partnerships: ["Research and Commercialization Partnerships | Fujie Denko", "研究・事業化連携 | Fujie Denko（藤江電工）"],
@@ -39,6 +40,10 @@ const DESCS: Record<PageKey, [string, string]> = {
   technology: [
     "Nine technology domains: neuromorphic engineering, spiking neural networks, neural biophysics, bioelectronics, physical neural computing, nanoelectronics and iontronics, heterogeneous neural systems, xenoneural engineering, and autonomous scientific instrumentation.",
     "ニューロモルフィック工学、SNN、神経生物物理学、生体電子工学、物理ニューラル計算、ナノエレクトロニクス・アイオントロニクス、異種神経システム、ゼノニューラル工学、自律型科学計測の9領域。",
+  ],
+  lineup: [
+    "Products Fujie Denko is developing, with design targets, target prices, and development stage. Nothing is for sale yet.",
+    "Fujie Denkoが開発中の製品。設計目標・目標価格・開発段階を掲載しています。販売中の製品はまだありません。",
   ],
   research: [
     "Publications, research projects, research devices, and evidence levels of Fujie Denko research and development.",
@@ -99,7 +104,7 @@ export function pageMeta(lang: Lang, key: PageKey): Metadata {
 }
 
 /* ─── Shell ─────────────────────────────────────────────────────────────── */
-function Shell({ lang, page, children, jsonld }: { lang: Lang; page: PageKey; children: React.ReactNode; jsonld?: object[] }) {
+export function Shell({ lang, page, children, jsonld, altHref }: { lang: Lang; page: PageKey; children: React.ReactNode; jsonld?: object[]; altHref?: string }) {
   const other: Lang = lang === "en" ? "ja" : "en";
   return (
     <div className="fd-root">
@@ -108,7 +113,7 @@ function Shell({ lang, page, children, jsonld }: { lang: Lang; page: PageKey; ch
       ))}
       <a href="#fd-main" className="fd-skip">{t(lang, "Skip to content", "本文へ移動")}</a>
       <AnnounceBar lang={lang} />
-      <SiteHeader lang={lang} alt={path(other, page)} />
+      <SiteHeader lang={lang} alt={altHref ?? path(other, page)} />
       <main id="fd-main">{children}</main>
       <UpdatesBand lang={lang} />
       <SiteFooter lang={lang} />
@@ -116,7 +121,7 @@ function Shell({ lang, page, children, jsonld }: { lang: Lang; page: PageKey; ch
   );
 }
 
-function PageHead({ kicker, title, lede, children }: { kicker: string; title: string; lede?: string; children?: React.ReactNode }) {
+export function PageHead({ kicker, title, lede, children }: { kicker: string; title: string; lede?: string; children?: React.ReactNode }) {
   return (
     <section className="fd-phead" aria-labelledby="fd-ph">
       <div className="fd-wrap">
@@ -344,7 +349,7 @@ function OrgSplit({ lang }: { lang: Lang }) {
   );
 }
 
-function ContactCta({ lang }: { lang: Lang }) {
+export function ContactCta({ lang }: { lang: Lang }) {
   return (
     <section className="fd-section fd-section-tint" aria-labelledby="fd-cta-h">
       <div className="fd-wrap fd-cta">

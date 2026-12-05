@@ -1,0 +1,54 @@
+/* Product development line-up (cards + detail pages). Scoped to .fd-root. */
+.fd-root .fd-lgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fd-root .fd-lcard { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 1px solid var(--fd-rule); text-decoration: none; background: #fff; }
+.fd-root .fd-lcard:hover { border-color: var(--fd-ink); }
+.fd-root .fd-lcard:hover .fd-lcard-h { color: var(--fd-accent); }
+.fd-root .fd-lcard-img, .fd-root .fd-lhero-fig { margin: 0; background: #fff; border-bottom: 1px solid var(--fd-rule); }
+.fd-root .fd-lcard-img img, .fd-root .fd-lhero-fig img { display: block; width: 100%; height: auto; }
+.fd-root .fd-lcard-img figcaption, .fd-root .fd-lhero-fig figcaption { padding: 8px 12px; font-size: 0.6rem; color: var(--fd-mid); border-top: 1px solid var(--fd-rule); }
+.fd-root .fd-lcard-body { display: grid; gap: 8px; align-content: start; padding: 22px 24px 24px; }
+.fd-root .fd-lcard-k { color: var(--fd-accent); }
+.fd-root .fd-lcard-h { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.01em; }
+.fd-root .fd-lcard-tag { color: var(--fd-mid); }
+.fd-root .fd-lcard-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
+.fd-root .fd-lcard-meta dt { color: var(--fd-mid); font-size: 0.62rem; }
+.fd-root .fd-lcard-meta dd { margin: 4px 0 0; font-weight: 600; font-size: 0.95rem; }
+.fd-root .fd-lcard-go { margin-top: 8px; color: var(--fd-accent); }
+
+.fd-root .fd-crumbs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; padding-bottom: 0; color: var(--fd-mid); }
+.fd-root .fd-crumbs a { text-decoration: none; }
+.fd-root .fd-crumbs a:hover { color: var(--fd-accent); }
+.fd-root .fd-lhero { padding: clamp(24px, 4vw, 56px) 0 clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--fd-rule); }
+.fd-root .fd-lhero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.fd-root .fd-lhero-h { margin-top: 10px; max-width: none; }
+.fd-root .fd-lhero-tag { margin-top: 10px !important; font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600; }
+.fd-root .fd-lhero .fd-lede { margin-top: 20px; }
+.fd-root .fd-lhero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; }
+.fd-root .fd-lhero-pri { color: var(--fd-mid); }
+.fd-root .fd-lhero-price { display: grid; gap: 4px; margin-top: 20px !important; }
+.fd-root .fd-lhero-price .fd-mono { color: var(--fd-mid); }
+.fd-root .fd-lhero-price strong { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.fd-root .fd-lhero-fig { border: 1px solid var(--fd-rule); }
+
+.fd-root .fd-ltable { width: 100%; margin-top: 24px; border-collapse: collapse; border-top: 1px solid var(--fd-ink); }
+.fd-root .fd-ltable th, .fd-root .fd-ltable td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--fd-rule); text-align: left; vertical-align: top; line-height: 1.5; }
+.fd-root .fd-ltable thead th { font-family: var(--fd-mono); font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fd-mid); font-weight: 600; }
+.fd-root .fd-ltable tbody th { font-weight: 600; }
+.fd-root .fd-ltable td { color: var(--fd-mid); }
+.fd-root .fd-lcompare td:last-child { color: var(--fd-ink); font-weight: 600; }
+.fd-root .fd-lnote { margin-top: 16px !important; font-size: 0.95rem; }
+
+.fd-root .fd-luses { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.fd-root .fd-luses li { padding: 22px; border: 1px solid var(--fd-rule); }
+.fd-root .fd-luse-h { margin: 10px 0 8px; font-size: 1.1rem; line-height: 1.35; }
+.fd-root .fd-luses p { color: var(--fd-mid); line-height: 1.65; }
+.fd-root .fd-lflow { list-style: none; margin: 0; padding: 0; border-left: 2px solid #8fb0ff; }
+.fd-root .fd-lflow li { display: flex; gap: 16px; padding: 12px 0 12px 20px; border-bottom: 1px solid #2a2d33; font-size: 0.78rem; line-height: 1.5; color: #e6e8ec; }
+.fd-root .fd-lflow span { color: #8fb0ff; }
+
+@media (max-width: 960px) {
+  .fd-root .fd-lgrid, .fd-root .fd-lhero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .fd-root .fd-ltable { display: block; overflow-x: auto; }
+}

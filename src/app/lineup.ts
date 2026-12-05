@@ -1,0 +1,347 @@
+/* ─── Product development line-up ─────────────────────────────────────────
+ * Products are added one at a time from the owner's product sheets.
+ * Rules: every figure is a design target, not verified performance; prices are
+ * target prices, nothing is for sale; images are concept renderings and say so.
+ * Internal material from the sheets (cost targets, revenue projections, scores,
+ * competitor prices, third-party citations) is not published here.
+ */
+import type { StaticImageData } from "next/image";
+import type { Lang } from "./i18n";
+import xenoMotionImg from "../../public/lineup/fd-xeno-motion.webp";
+import skinImg from "../../public/lineup/fd-skin-01.webp";
+
+type L<T = string> = Record<Lang, T>;
+
+export type LineupProduct = {
+  slug: string;
+  no: string; // "003"
+  code: string; // "FD-003"
+  name: string;
+  tagline: L;
+  summary: L;
+  stage: L;
+  priority?: string;
+  targetPrice: L;
+  image?: StaticImageData;
+  imageAlt: L;
+  basics: { k: L; v: L }[];
+  kit: { item: L; qty: number; role: L }[];
+  specs: { k: L; v: L }[];
+  specNotes: L<string[]>;
+  uses: { t: L; d: L }[];
+  flow: L<string[]>;
+  flowNote: L;
+  compareHead: { left: L; right: L };
+  compare: { usual: L; ours: L }[];
+  compareNote: L;
+  series?: { name: string; config: L; price: L }[];
+  layers?: { layer: L; part: L }[];
+  layersNote?: L;
+  pending: L;
+};
+
+export const LINEUP: LineupProduct[] = [
+  {
+    slug: "fd-skin-01",
+    no: "001",
+    code: "FD-001",
+    name: "FD-SKIN 01",
+    tagline: { en: "Modular Neuromorphic Electronic Skin", ja: "モジュール型ニューロモルフィック電子皮膚" },
+    summary: {
+      en: "A tactile-sensor development kit that can be retrofitted to robots, artificial bodies, and SNN research rigs. It converts physical contact into event signals corresponding to neural spikes.",
+      ja: "ロボット、人工身体、SNN研究装置に後付けできる触覚センサー開発キットです。物理的な接触を、神経発火に対応するイベント信号へ変換します。",
+    },
+    stage: { en: "Product design concept · hardware not yet validated", ja: "製品設計構想 · 実機未検証" },
+    priority: "S",
+    targetPrice: { en: "¥29,800 per kit (target) · expansion modules from ¥9,800", ja: "29,800円／セット（目標）· 拡張モジュール9,800円〜" },
+    image: skinImg,
+    imageAlt: {
+      en: "Concept rendering of the FD-SKIN 01 kit: carrying case, two tactile modules, FD Event Bridge, cables, spare membranes, mounting plates, and manual.",
+      ja: "FD-SKIN 01キットの完成予想図。収納ケース、触覚モジュール2枚、FD Event Bridge、ケーブル、交換用皮膜、取り付けプレート、取扱説明書。",
+    },
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-001", ja: "FD-001" } },
+      { k: { en: "Category", ja: "製品分類" }, v: { en: "Electronic skin for research and development", ja: "研究・開発用電子皮膚" } },
+      { k: { en: "Target price", ja: "想定販売価格" }, v: { en: "¥29,800 per kit", ja: "29,800円／セット" } },
+      { k: { en: "Expansion module", ja: "単体拡張モジュール" }, v: { en: "From ¥9,800", ja: "9,800円〜" } },
+      { k: { en: "Tactile points", ja: "触覚点数" }, v: { en: "16 per module · 32 per kit", ja: "1枚16点 · 1セット32点" } },
+      { k: { en: "Intended users", ja: "主な顧客" }, v: { en: "Universities, robotics companies, AI research institutes", ja: "大学、ロボット企業、AI研究機関" } },
+      { k: { en: "Development stage", ja: "開発状況" }, v: { en: "Product design concept · hardware not yet validated", ja: "製品設計構想・実機未検証" } },
+    ],
+    kit: [
+      { item: { en: "Electronic-skin modules", ja: "電子皮膚モジュール" }, qty: 2, role: { en: "Detecting contact and pressure distribution", ja: "接触・圧力分布の検出" } },
+      { item: { en: "Spare silicone membranes", ja: "交換用シリコーン皮膜" }, qty: 2, role: { en: "Protecting and changing the contact surface", ja: "接触面の保護・感触変更" } },
+      { item: { en: "FD Event Bridge", ja: "FD Event Bridge" }, qty: 1, role: { en: "Converting sensor signals into events", ja: "センサー信号のイベント変換" } },
+      { item: { en: "Sensor cables", ja: "センサー接続ケーブル" }, qty: 2, role: { en: "Module-to-module communication", ja: "モジュール間通信" } },
+      { item: { en: "USB-C cable", ja: "USB-Cケーブル" }, qty: 1, role: { en: "PC connection and power", ja: "PC接続・給電" } },
+      { item: { en: "Mounting plates", ja: "取り付け用プレート" }, qty: 2, role: { en: "Fixing to robots and experimental rigs", ja: "ロボット・実験装置への装着" } },
+      { item: { en: "Software", ja: "専用ソフトウェア" }, qty: 1, role: { en: "Visualization, calibration, recording", ja: "可視化・較正・記録" } },
+      { item: { en: "SNN sample programs", ja: "SNNサンプルプログラム" }, qty: 1, role: { en: "Spike-pattern analysis and experiments", ja: "発火パターン解析・実験" } },
+    ],
+    specs: [
+      { k: { en: "Sensing elements", ja: "感圧素子" }, v: { en: "4 × 4 piezoresistive per module (16 points)", ja: "1枚あたり4×4のピエゾ抵抗型（16点）" } },
+      { k: { en: "Tactile points per kit", ja: "1セットの触覚点数" }, v: { en: "32", ja: "32点" } },
+      { k: { en: "Output modes", ja: "出力モード" }, v: { en: "Continuous measurement · event output (switchable)", ja: "連続計測・イベント出力（切替式）" } },
+      { k: { en: "Event content", ja: "イベントの内容" }, v: { en: "Time, position, polarity", ja: "時刻・位置・極性" } },
+      { k: { en: "Sustained pressure", ja: "持続圧力" }, v: { en: "Periodic state messages in event mode", ja: "イベント出力時も状態を定期送信" } },
+    ],
+    specNotes: {
+      en: [
+        "Kit contents, price, and internal structure are provisional designs. Manufacturing drawings, connectors, cost calculation, and hardware performance tests are still to come.",
+        "The prototype is planned with existing electronic components and needs no custom semiconductor.",
+        "The rendering shows one possible kit layout; items and quantities may differ from the list above.",
+      ],
+      ja: [
+        "セット構成・価格・内部構造は暫定設計です。正式な製造図面、接続端子、原価計算、実機の性能検証は今後行います。",
+        "試作では既存の電子部品を活用し、専用半導体の開発を必要としない構成とします。",
+        "完成予想図はキット構成の一例です。同梱品や数量は上記の一覧と異なる場合があります。",
+      ],
+    },
+    layers: [
+      { layer: { en: "Layer 1", ja: "第1層" }, part: { en: "Exchangeable silicone membrane", ja: "交換可能なシリコーン皮膜" } },
+      { layer: { en: "Layer 2", ja: "第2層" }, part: { en: "Elastic layer that transmits pressure", ja: "圧力伝達用弾性体" } },
+      { layer: { en: "Layer 3", ja: "第3層" }, part: { en: "4 × 4 piezoresistive pressure elements", ja: "4×4ピエゾ抵抗型感圧素子" } },
+      { layer: { en: "Layer 4", ja: "第4層" }, part: { en: "Flexible printed circuit", ja: "フレキシブルプリント基板" } },
+      { layer: { en: "Layer 5", ja: "第5層" }, part: { en: "Mounting and protection plate", ja: "固定・保護プレート" } },
+      { layer: { en: "External circuit", ja: "外部回路" }, part: { en: "Microcontroller · ADC · event encoder", ja: "マイコン・ADC・イベントエンコーダー" } },
+    ],
+    uses: [
+      { t: { en: "Contact detection", ja: "接触検出" }, d: { en: "Which part of a robot finger or artificial body touched an object.", ja: "ロボットの指や人工身体のどこが物体に接触したかを識別します。" } },
+      { t: { en: "Pressure-distribution measurement", ja: "圧力分布計測" }, d: { en: "Load changes at each contact position.", ja: "接触位置ごとの荷重変化を取得します。" } },
+      { t: { en: "Grip control", ja: "把持制御" }, d: { en: "Connected to an external robot controller to adjust grip force.", ja: "外部のロボット制御システムと接続し、物体を握る力の調整に利用します。" } },
+      { t: { en: "Slip-onset research", ja: "滑り兆候の検出研究" }, d: { en: "Estimating early signs of slip from changes in contact position and load distribution over time.", ja: "接触位置や荷重分布の時間変化から、滑りの予兆を推定します。" } },
+      { t: { en: "SNN connection", ja: "SNN接続" }, d: { en: "Contact onset, pressure change, and release converted into spike-format input.", ja: "接触開始、圧力変化、接触解除をスパイク形式の入力へ変換します。" } },
+      { t: { en: "Heterogeneous-embodiment experiments", ja: "異種身体化実験" }, d: { en: "Comparing how artificial skins of different materials and shapes change firing patterns for the same stimulus.", ja: "材質や形状の異なる人工皮膚で、同じ外部刺激に対する発火パターンがどう変わるかを比較します。" } },
+      { t: { en: "Local reflex control", ja: "局所反射制御実験" }, d: { en: "Contact-response circuits that do not go through a higher-level AI.", ja: "上位AIを経由しない接触反応回路の開発に利用します。" } },
+    ],
+    flow: {
+      en: ["Physical contact", "Deformation of the silicone membrane", "Resistance change in the pressure elements", "Electrical signal acquisition", "Event encoder", "Spike events with time, position, and polarity", "SNN inference", "Bodily response through an external controller"],
+      ja: ["物理的接触", "シリコーン皮膜の変形", "感圧素子の抵抗変化", "電気信号の取得", "イベントエンコーダー", "時刻・位置・極性を含む発火イベント", "SNNによる推論", "外部制御装置による身体反応"],
+    },
+    flowNote: {
+      en: "The design switches between a continuous measurement mode and an event output mode. In event mode the state is also sent periodically, so sustained pressure is not lost.",
+      ja: "通常の連続計測モードとイベント出力モードを切り替えられる設計です。イベント出力時にも持続圧力を見失わないよう、状態を定期的に送信します。",
+    },
+    compareHead: {
+      left: { en: "Aspect", ja: "比較項目" },
+      right: { en: "FD-SKIN 01 design policy", ja: "FD-SKIN 01の設計方針" },
+    },
+    compare: [
+      { usual: { en: "Tactile measurement", ja: "触覚計測" }, ours: { en: "Continuous signals and spike events can be compared", ja: "連続信号と発火イベントを比較可能" } },
+      { usual: { en: "Body material", ja: "身体素材" }, ours: { en: "Material conditions changed by exchanging membranes", ja: "皮膜の交換による物質的条件の変更" } },
+      { usual: { en: "Neural connection", ja: "神経接続" }, ours: { en: "Standardized event output for SNNs", ja: "SNN向けイベント出力を標準化" } },
+      { usual: { en: "Research reproducibility", ja: "研究再現性" }, ours: { en: "Raw data and spike data saved together", ja: "生データ・発火データの同時保存" } },
+      { usual: { en: "Extensibility", ja: "拡張性" }, ours: { en: "Aiming to support other shapes and sensing elements", ja: "異なる形状・感圧素子への対応を目指す" } },
+      { usual: { en: "Price", ja: "価格" }, ours: { en: "Aiming for a price small labs can afford", ja: "小規模研究室でも導入できる価格帯を目指す" } },
+    ],
+    compareNote: {
+      en: "Combining electronic skin with SNNs has been studied before, so FD-SKIN 01 is not described as a world first. It is not meant to compete on precision with established tactile sensors; its difference lies in exchangeable body materials, a research interface for SNNs, and an accessible price. The artificial skin is treated as an exchangeable body part that changes the operating conditions of a neural circuit — the point where it connects to P/A Institute's research on heterogeneous embodiment.",
+      ja: "電子皮膚とSNNの組み合わせには先行研究があるため、FD-SKIN 01を「世界初」とは表記しません。既存の高精度触覚センサーと精度で競うのではなく、交換可能な身体素材、SNN向けの研究用インターフェース、導入しやすい価格で差別化します。人工皮膚を単なる入力装置ではなく、神経回路の作動条件そのものを変える交換可能な身体部品として製品化します。これがP/A Instituteの異種身体化研究との接続点です。",
+    },
+    pending: {
+      en: "Demand, manufacturing cost, and margin have not been verified, and no hardware has been built or tested.",
+      ja: "需要規模、原価、利益率は未検証で、実機の製作・検証もまだ行っていません。",
+    },
+  },
+  {
+    slug: "fd-touch-4",
+    no: "002",
+    code: "FD-002",
+    name: "FD-TOUCH 4",
+    tagline: { en: "Four-Channel Neuromorphic Tactile Interface", ja: "4チャンネル神経形態型触覚インターフェース" },
+    summary: {
+      en: "A research device retrofitted to existing robot hands, prosthetic-hand research rigs, and artificial bodies, turning several contact points into independent neural spike events. It places independent tactile organs at any chosen position.",
+      ja: "既存のロボットハンド、義手研究装置、人工身体に後付けし、複数の接触点を独立した神経発火イベントへ変換する研究開発用装置です。任意の位置に独立した触覚器官を配置できます。",
+    },
+    stage: { en: "Product design concept", ja: "製品設計構想" },
+    priority: "S",
+    targetPrice: { en: "¥29,800 per kit (target)", ja: "29,800円／セット（目標）" },
+    imageAlt: {
+      en: "Concept rendering of the FD-TOUCH 4 kit: an aluminium signal-processing unit with four connectors, four round tactile sensor heads, four cables, four spare caps, four mounting brackets, and a USB-C cable.",
+      ja: "FD-TOUCH 4の完成予想図。コネクタ4個を備えたアルミ製の信号処理ユニット、円形の触覚センサーヘッド4個、ケーブル4本、交換用キャップ4個、取り付け金具4個、USB-Cケーブル1本。",
+    },
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-002", ja: "FD-002" } },
+      { k: { en: "Target price", ja: "想定販売価格" }, v: { en: "¥29,800", ja: "29,800円" } },
+      { k: { en: "Power", ja: "電源" }, v: { en: "USB-C 5 V", ja: "USB-C 5V" } },
+      { k: { en: "Sensors", ja: "センサー" }, v: { en: "4 independent channels", ja: "独立4チャンネル" } },
+      { k: { en: "Interface", ja: "通信" }, v: { en: "USB serial · UART", ja: "USBシリアル・UART" } },
+      { k: { en: "Software", ja: "対応環境" }, v: { en: "Python · ROS 2 · SNN research environments", ja: "Python・ROS 2・SNN研究環境" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept", ja: "製品設計構想" } },
+    ],
+    kit: [
+      { item: { en: "FD-TOUCH 4 signal-processing unit", ja: "FD-TOUCH 4 信号処理ユニット" }, qty: 1, role: { en: "Signal conditioning, calibration, event encoding", ja: "信号処理・較正・イベント符号化" } },
+      { item: { en: "Round pressure-sensing heads", ja: "円形感圧センサーヘッド" }, qty: 4, role: { en: "Independent tactile organs", ja: "独立した触覚器官" } },
+      { item: { en: "Sensor-head cables", ja: "センサーヘッド接続ケーブル" }, qty: 4, role: { en: "Connecting each head to the unit", ja: "各ヘッドと本体の接続" } },
+      { item: { en: "Spare silicone caps", ja: "交換用シリコーンキャップ" }, qty: 4, role: { en: "Replaceable contact surface", ja: "交換可能な接触面" } },
+      { item: { en: "Sensor mounting brackets", ja: "センサー取り付け金具" }, qty: 4, role: { en: "Fixing heads to hands and bodies", ja: "ハンドや身体への固定" } },
+      { item: { en: "USB-C cable", ja: "USB-Cケーブル" }, qty: 1, role: { en: "Power and PC connection", ja: "給電・PC接続" } },
+      { item: { en: "Measurement software", ja: "専用計測ソフトウェア" }, qty: 1, role: { en: "Recording and display", ja: "計測・記録・表示" } },
+      { item: { en: "Python SDK · SNN sample code", ja: "Python SDK・SNNサンプルコード" }, qty: 1, role: { en: "Connection to research environments", ja: "研究環境への接続" } },
+    ],
+    specs: [
+      { k: { en: "Unit size", ja: "本体寸法" }, v: { en: "80 × 50 × 20 mm", ja: "80 × 50 × 20 mm" } },
+      { k: { en: "Sensor-head diameter", ja: "センサーヘッド直径" }, v: { en: "18 mm", ja: "18 mm" } },
+      { k: { en: "Sensing principle", ja: "センサー方式" }, v: { en: "Piezoresistive", ja: "ピエゾ抵抗型" } },
+      { k: { en: "Load range", ja: "測定荷重" }, v: { en: "0.2–20 N per channel", ja: "0.2〜20 N／チャンネル" } },
+      { k: { en: "ADC resolution", ja: "ADC分解能" }, v: { en: "12 bit", ja: "12 bit" } },
+      { k: { en: "Sampling", ja: "サンプリング" }, v: { en: "Up to 1,000 Hz per channel", ja: "最大1,000 Hz／チャンネル" } },
+      { k: { en: "Output", ja: "出力形式" }, v: { en: "Continuous values · spike events", ja: "連続計測値・発火イベント" } },
+      { k: { en: "Firing threshold", ja: "発火閾値" }, v: { en: "Adjustable in software", ja: "ソフトウェアで変更可能" } },
+      { k: { en: "Timestamps", ja: "タイムスタンプ" }, v: { en: "Aiming for microsecond resolution", ja: "マイクロ秒単位の記録を目指す" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "White resin · aluminium", ja: "白色樹脂・アルミニウム" } },
+    ],
+    specNotes: {
+      en: [
+        "All figures are design targets, not values guaranteed by measurement.",
+        "The unit is a microcontroller-based signal processor. SNN inference itself normally runs on the connected computer.",
+      ],
+      ja: [
+        "数値はすべて設計目標であり、実測による保証値ではありません。",
+        "本体はマイコンによる信号処理装置です。SNN推論そのものは、原則として接続先の計算環境で実行します。",
+      ],
+    },
+    uses: [
+      { t: { en: "Adding tactile organs to robots", ja: "ロボットへの触覚器官の増設" }, d: { en: "Independent sense organs on existing fingers, joints, soles, and grippers.", ja: "既存の指、関節、足裏、把持装置に独立した感覚器官を追加します。" } },
+      { t: { en: "Grip-force experiments", ja: "把持力調整実験" }, d: { en: "Contact with an object is detected and load information is sent to an external control circuit.", ja: "物体への接触を検出し、外部制御回路へ荷重情報を送信します。" } },
+      { t: { en: "Identifying contact order", ja: "接触順序の識別" }, d: { en: "Firing times and order across the four tactile organs are recorded.", ja: "4つの触覚器官の発火時刻と順序を記録します。" } },
+      { t: { en: "Artificial reflex circuits", ja: "人工反射回路の構築" }, d: { en: "Local reactive control that does not go through a higher-level AI.", ja: "上位AIを経由しない、局所的な反応制御を研究します。" } },
+      { t: { en: "Body-shape experiments", ja: "身体形状の変更実験" }, d: { en: "Sensor position and orientation are changed and the resulting inputs and responses of the same neural circuit are compared.", ja: "センサーの位置や向きを変え、同一の神経回路に生じる入力・反応の変化を比較します。" } },
+      { t: { en: "SNN input experiments", ja: "SNN入力の実験" }, d: { en: "Switching between continuous electrical signals and event-driven signals for comparison.", ja: "連続的な電気信号とイベント駆動型の信号を切り替えて比較します。" } },
+    ],
+    flow: {
+      en: ["Four independent tactile organs (silicone cap, pressure element, support board, housing)", "Resistance change → voltage", "ADC · calibration", "Event encoder", "External SNN · robot control circuit"],
+      ja: ["4個の独立した触覚器官（シリコーンキャップ・感圧素子・支持基板・固定筐体）", "抵抗変化 → 電圧変換", "ADC・較正処理", "イベントエンコーダー", "外部SNN・ロボット制御回路"],
+    },
+    flowNote: {
+      en: "Each sensor head consists of an exchangeable silicone cap, a pressure-sensing element, a small support board, and a mounting housing. The unit turns pressure into calibrated values and spike events; the firing threshold can be changed in software.",
+      ja: "各センサーヘッドは、交換式シリコーンキャップ、感圧素子、小型支持基板、固定用筐体から構成します。本体が圧力を較正済みの値と発火イベントに変換し、発火閾値はソフトウェアで変更できます。",
+    },
+    compareHead: {
+      left: { en: "Design element", ja: "設計要素" },
+      right: { en: "Value it provides", ja: "提供価値" },
+    },
+    compare: [
+      { usual: { en: "Independent sense organs", ja: "独立した感覚器官" }, ours: { en: "Position, orientation, and spacing can be changed freely", ja: "配置・向き・間隔を自由に変更" } },
+      { usual: { en: "Conversion to neural spike format", ja: "神経発火形式への変換" }, ours: { en: "Shorter path into SNN experiments", ja: "SNN実験への導入工程を短縮" } },
+      { usual: { en: "Adjustable firing threshold", ja: "可変発火閾値" }, ours: { en: "Control over sensitivity and firing rate", ja: "感覚感度と発火頻度を操作" } },
+      { usual: { en: "Simultaneous continuous recording", ja: "連続信号との同時記録" }, ours: { en: "Compare information lost through encoding", ja: "符号化による情報損失を比較" } },
+      { usual: { en: "Exchangeable sensor layout", ja: "交換可能な感覚配置" }, ours: { en: "Experiments with non-human body configurations", ja: "非人間型の身体構成を実験" } },
+      { usual: { en: "Small, low-cost design", ja: "小型・低価格設計" }, ours: { en: "Easy to add to existing research equipment", ja: "既存研究装置への導入を容易にする" } },
+    ],
+    compareNote: {
+      en: "Simply connecting four ordinary pressure sensors is not new, and four-channel tactile measurement and event-driven tactile processing have been studied before. The value of FD-TOUCH 4 is meant to lie in integrating the elements below into one product — reconfiguring not only the neural circuit, but the body that produces its input.",
+      ja: "一般的な感圧センサーを4個つなぐだけでは新規性はなく、4チャンネルの触覚計測やイベント駆動型の触覚処理にも既存の研究があります。FD-TOUCH 4の価値は、以下の要素を1つの製品に統合することに置きます。身体に合わせて神経回路を設計するだけでなく、神経回路への入力を生み出す身体そのものを再構成します。",
+    },
+    pending: {
+      en: "Demand, performance, and manufacturing cost specific to FD-TOUCH 4 have not been verified. No prototype has been built yet.",
+      ja: "FD-TOUCH 4固有の需要、性能、製造原価は未検証です。試作機はまだ製作していません。",
+    },
+  },
+  {
+    slug: "fd-xeno-motion",
+    no: "003",
+    code: "FD-003",
+    name: "FD-XENO MOTION",
+    tagline: { en: "Wearable Neuromorphic Motion Capture System", ja: "ウェアラブル型ニューロモルフィック身体運動計測システム" },
+    summary: {
+      en: "Small inertial sensors worn on human bodies, robots, and artificial bodies measure movement, posture, acceleration, and rotation. The system converts this bodily information into spike events for spiking neural networks, linking body movement to artificial neural circuits for research and development.",
+      ja: "人体、ロボット、人工身体に小型慣性センサーを装着し、身体運動・姿勢・加速度・回転を計測します。取得した身体情報をSNN向けの発火イベントへ変換し、身体運動と人工神経回路を接続する研究開発用システムです。",
+    },
+    stage: { en: "Product design concept", ja: "製品設計構想" },
+    priority: "S",
+    targetPrice: { en: "¥79,800 per kit (target, tax included)", ja: "79,800円／セット（目標・税込）" },
+    image: xenoMotionImg,
+    imageAlt: {
+      en: "Concept rendering of the FD-XENO MOTION kit: a white hub with two antennas, a six-slot charging dock, six white sensor modules with blue indicators, six black straps, six mounting plates, and two USB-C cables.",
+      ja: "FD-XENO MOTIONの完成予想図。アンテナ2本の白いHub、6連充電ドック、青いインジケーター付きの白いセンサー6個、黒いストラップ6本、固定プレート6枚、USB-Cケーブル2本。",
+    },
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-003", ja: "FD-003" } },
+      { k: { en: "Target price", ja: "想定販売価格" }, v: { en: "¥79,800 (tax included)", ja: "79,800円（税込）" } },
+      { k: { en: "Sensor modules", ja: "センサーモジュール" }, v: { en: "6", ja: "6個" } },
+      { k: { en: "Mounting", ja: "装着方式" }, v: { en: "Exchangeable straps · mechanical mounting plates", ja: "交換式ストラップ・機械固定" } },
+      { k: { en: "Sensing", ja: "計測方式" }, v: { en: "6-axis IMU", ja: "6軸IMU" } },
+      { k: { en: "Wireless", ja: "通信" }, v: { en: "Bluetooth Low Energy", ja: "Bluetooth Low Energy" } },
+      { k: { en: "Software", ja: "対応環境" }, v: { en: "Python · ROS 2 · SNN", ja: "Python・ROS 2・SNN" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept", ja: "製品設計構想" } },
+    ],
+    kit: [
+      { item: { en: "FD Motion Node", ja: "FD Motion Node" }, qty: 6, role: { en: "Body movement and posture sensing", ja: "身体運動・姿勢計測" } },
+      { item: { en: "FD Motion Hub", ja: "FD Motion Hub" }, qty: 1, role: { en: "Data collection and synchronization", ja: "データ収集・同期処理" } },
+      { item: { en: "Body straps", ja: "装着用ストラップ" }, qty: 6, role: { en: "Mounting on the human body", ja: "人体への固定" } },
+      { item: { en: "Robot mounting plates", ja: "ロボット用固定プレート" }, qty: 6, role: { en: "Mounting on artificial bodies", ja: "人工身体への固定" } },
+      { item: { en: "6-slot charging dock", ja: "6連充電ドック" }, qty: 1, role: { en: "Charging all sensors at once", ja: "センサーの一括充電" } },
+      { item: { en: "USB-C cables", ja: "USB-Cケーブル" }, qty: 2, role: { en: "Power and PC connection", ja: "給電・PC接続" } },
+      { item: { en: "Software", ja: "専用ソフトウェア" }, qty: 1, role: { en: "Movement visualization and recording", ja: "身体運動の可視化・記録" } },
+      { item: { en: "Python SDK", ja: "Python SDK" }, qty: 1, role: { en: "Connection to external research environments", ja: "外部研究環境への接続" } },
+      { item: { en: "SNN experiment programs", ja: "SNN実験プログラム" }, qty: 1, role: { en: "Spike encoding of movement data", ja: "運動情報の発火符号化" } },
+    ],
+    specs: [
+      { k: { en: "Sensor size", ja: "センサー寸法" }, v: { en: "36 × 28 × 12 mm", ja: "36 × 28 × 12 mm" } },
+      { k: { en: "Weight", ja: "重量" }, v: { en: "20 g or less per module", ja: "20g以下／個" } },
+      { k: { en: "Accelerometer", ja: "加速度計" }, v: { en: "3-axis, up to ±16 g", ja: "3軸・最大±16g" } },
+      { k: { en: "Gyroscope", ja: "ジャイロスコープ" }, v: { en: "3-axis, up to ±2,000 °/s", ja: "3軸・最大±2,000°/s" } },
+      { k: { en: "Sampling", ja: "サンプリング" }, v: { en: "100–200 Hz", ja: "100〜200 Hz" } },
+      { k: { en: "Inter-sensor sync error", ja: "センサー間同期誤差" }, v: { en: "Target: 5 ms or less", ja: "5 ms以下を目標" } },
+      { k: { en: "Continuous operation", ja: "連続稼働" }, v: { en: "Target: 8 hours or more", ja: "8時間以上を目標" } },
+      { k: { en: "Output", ja: "出力" }, v: { en: "Raw data · orientation estimates · spike events", ja: "生データ・姿勢推定値・発火イベント" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "White impact-resistant resin", ja: "白色耐衝撃樹脂" } },
+    ],
+    specNotes: {
+      en: [
+        "All figures are unverified development targets, not guaranteed performance.",
+        "A 6-axis IMU alone cannot provide stable absolute heading or absolute position in space over long periods. An external position-tracking system can be used alongside it where needed.",
+      ],
+      ja: [
+        "数値はすべて未検証の開発目標であり、保証性能ではありません。",
+        "6軸IMUだけでは、絶対方位や空間内の絶対位置を長時間安定して取得できません。必要に応じて外部の位置計測装置と併用します。",
+      ],
+    },
+    uses: [
+      { t: { en: "Recording body movement", ja: "身体運動の記録" }, d: { en: "Time-series movement data from arms, legs, and trunk.", ja: "腕、脚、体幹などの運動情報を時系列で取得します。" } },
+      { t: { en: "Robot posture-control research", ja: "ロボット姿勢制御研究" }, d: { en: "Tilt and angular velocity from several body segments, available to external controllers.", ja: "複数の身体部位の傾きや回転速度を取得し、外部制御に利用します。" } },
+      { t: { en: "Comparing motor skills", ja: "運動技能の比較" }, d: { en: "Comparison of movement patterns in repeated movement, martial arts, and walking.", ja: "反復運動、武道、歩行などの運動パターンを比較します。" } },
+      { t: { en: "Neural encoding of movement", ja: "身体運動の神経符号化" }, d: { en: "Changes in acceleration and angular velocity converted into event signals for SNNs.", ja: "加速度や回転速度の変化を、SNN向けのイベント信号へ変換します。" } },
+      { t: { en: "Heterogeneous-embodiment experiments", ja: "異種身体化実験" }, d: { en: "Movement patterns of humans, quadruped robots, and non-humanoid machine bodies compared on one measurement platform.", ja: "人間、四足歩行ロボット、非人間型の機械身体の運動パターンを、同じ計測基盤で比較します。" } },
+      { t: { en: "Artificial proprioception", ja: "人工固有感覚の研究" }, d: { en: "Circuits through which an artificial body identifies and responds to its own state of motion.", ja: "人工身体が自己の運動状態を識別し、反応する回路を開発します。" } },
+      { t: { en: "Subtraction experiments in body control", ja: "身体制御の減算実験" }, d: { en: "Sensors removed step by step to test where movement identification and control are kept or lost.", ja: "センサーを段階的に取り外し、運動の識別・制御能力が保たれる条件と失われる条件を検証します。" } },
+    ],
+    flow: {
+      en: ["Movement of a human, robot, or artificial body", "6-axis inertial sensors", "Wireless link · time synchronization", "FD Motion Hub", "Orientation estimation → body visualization", "Event encoding → external SNN → bodily response and control"],
+      ja: ["人体・ロボット・人工身体の運動", "6軸慣性センサー", "無線通信・時刻同期", "FD Motion Hub", "姿勢推定 → 身体の可視化", "イベント符号化 → 外部SNN → 身体の反応・制御"],
+    },
+    flowNote: {
+      en: "For example, an event is generated the moment the angular velocity of an arm crosses a set threshold. Changing the firing threshold, the amount of change, and the encoding method lets researchers compare how the same movement produces different artificial neural inputs.",
+      ja: "例えば、腕の回転速度が設定した閾値を超えた瞬間にイベントを生成します。発火閾値、変化量、符号化方式を変えることで、同じ身体運動が異なる人工神経入力を生み出す条件を比較できます。",
+    },
+    compareHead: {
+      left: { en: "Typical motion capture", ja: "一般的なモーションキャプチャ" },
+      right: { en: "FD-XENO MOTION development policy", ja: "FD-XENO MOTIONの開発方針" },
+    },
+    compare: [
+      { usual: { en: "Reproducing human movement", ja: "人体運動の再現" }, ours: { en: "Measuring humans and heterogeneous bodies", ja: "人体・異種身体の運動計測" } },
+      { usual: { en: "Driving avatars", ja: "アバターの操作" }, ours: { en: "Connecting to artificial neural circuits", ja: "人工神経回路への接続" } },
+      { usual: { en: "Designed around the human skeleton", ja: "人体骨格を前提とする設計" }, ours: { en: "Body shape can be changed", ja: "身体形状を変更可能" } },
+      { usual: { en: "Orientation data output", ja: "姿勢データの出力" }, ours: { en: "Orientation, raw data, and spike events", ja: "姿勢・生データ・発火イベントの出力" } },
+      { usual: { en: "Optimized sensor placement", ja: "センサー配置の最適化" }, ours: { en: "Adding, subtracting, and relocating sensors as an experiment", ja: "センサーの追加・減算・再配置実験" } },
+      { usual: { en: "Visualizing movement", ja: "身体運動の可視化" }, ours: { en: "Comparing movement with artificial neural activity", ja: "身体運動と人工神経活動の比較" } },
+    ],
+    compareNote: {
+      en: "Connecting inertial sensors to SNNs has already been studied by others. The value of FD-XENO MOTION is meant to lie in integrating these functions into one research kit: not only reproducing movement in digital space, but testing what inputs different material bodies generate for artificial neural circuits.",
+      ja: "慣性センサーとSNNの接続自体は、すでに他の研究で扱われています。FD-XENO MOTIONの価値は、これらの機能を1つの研究用セットに統合することに置きます。身体運動をデジタル空間で再現するだけでなく、異なる物質的身体が人工神経回路にどのような入力を生むかを実験します。",
+    },
+    series: [
+      { name: "FD-XENO MOTION Lite", config: { en: "3 sensors", ja: "3センサー" }, price: { en: "¥39,800", ja: "39,800円" } },
+      { name: "FD-XENO MOTION", config: { en: "6 sensors", ja: "6センサー" }, price: { en: "¥79,800", ja: "79,800円" } },
+      { name: "FD-XENO MOTION Pro", config: { en: "12 sensors", ja: "12センサー" }, price: { en: "¥149,800", ja: "149,800円" } },
+      { name: "FD-XENO MOTION Lab", config: { en: "24 sensors · research SDK", ja: "24センサー・研究用SDK" }, price: { en: "¥298,000", ja: "298,000円" } },
+    ],
+    pending: {
+      en: "Before any sale, wireless performance, synchronization accuracy, battery safety, and the required radio certifications must be verified. No prototype has been built yet.",
+      ja: "販売前に、通信性能、同期精度、電池の安全性、必要な無線認証などの検証が必要です。試作機はまだ製作していません。",
+    },
+  },
+];
+
+export const getLineup = (slug: string) => LINEUP.find((p) => p.slug === slug);

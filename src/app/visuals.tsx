@@ -186,3 +186,56 @@ export function ReconfigDiagram({ label }: { label: string }) {
     </svg>
   );
 }
+
+/** Four independent tactile heads wired to one signal unit (FD-TOUCH 4 placeholder). */
+export function TouchDiagram({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="fd-diag">
+      <rect width="480" height="320" fill="#F4F5F7" />
+      <rect x="280" y="110" width="150" height="100" rx="8" fill="#fff" stroke={INK} strokeWidth="1.6" />
+      <text x="355" y="156" textAnchor="middle" fontSize="11" fontFamily={MONO} fill={INK}>SIGNAL UNIT</text>
+      <text x="355" y="174" textAnchor="middle" fontSize="10" fontFamily={MONO} fill={MID}>ADC · EVENTS</text>
+      {[0, 1, 2, 3].map((i) => {
+        const y = 60 + i * 66;
+        return (
+          <g key={i}>
+            <circle cx="80" cy={y} r="22" fill={INK} />
+            <circle cx="80" cy={y} r="27" fill="none" stroke={MID} strokeWidth="2" />
+            <path d={`M107 ${y} C190 ${y}, 200 ${130 + i * 20}, 280 ${130 + i * 20}`} fill="none" stroke={i === 1 ? BLUE : MID} strokeWidth="2" />
+            <text x="120" y={y - 8} fontSize="10" fontFamily={MONO} fill={MID}>CH{i + 1}</text>
+          </g>
+        );
+      })}
+      <text x="40" y="306" fontSize="10" fontFamily={MONO} fill={MID}>DIAGRAM · NOT A BUILT DEVICE</text>
+    </svg>
+  );
+}
+
+/** Exploded layer stack of a tactile skin module (FD-SKIN 01 placeholder). */
+export function SkinLayersDiagram({ label }: { label: string }) {
+  const layers = ["SILICONE MEMBRANE", "ELASTIC LAYER", "4×4 PRESSURE ELEMENTS", "FLEXIBLE PCB", "MOUNTING PLATE"];
+  return (
+    <svg viewBox="0 0 480 320" role="img" aria-label={label} className="fd-diag">
+      <rect width="480" height="320" fill="#F4F5F7" />
+      {layers.map((name, i) => {
+        const y = 40 + i * 50;
+        return (
+          <g key={name}>
+            <path d={`M60 ${y + 14} L150 ${y} L290 ${y} L200 ${y + 14} Z`} fill={i === 2 ? "#fff" : i === 0 ? INK : "#fff"} stroke={INK} strokeWidth="1.3" />
+            {i === 2 &&
+              Array.from({ length: 16 }, (_, k) => {
+                const u = (k % 4) / 4 + 0.125;
+                const v = Math.floor(k / 4) / 4 + 0.125;
+                const x = 60 + u * 140 + v * 90;
+                const yy = y + 14 - v * 14;
+                return <rect key={k} x={x - 5} y={yy - 2} width="10" height="3" fill={BLUE} />;
+              })}
+            <line x1="296" x2="318" y1={y + 7} y2={y + 7} stroke={MID} />
+            <text x="324" y={y + 11} fontSize="10" fontFamily={MONO} fill={i === 2 ? BLUE : INK}>{name}</text>
+          </g>
+        );
+      })}
+      <text x="40" y="306" fontSize="10" fontFamily={MONO} fill={MID}>DIAGRAM · NOT A BUILT DEVICE</text>
+    </svg>
+  );
+}

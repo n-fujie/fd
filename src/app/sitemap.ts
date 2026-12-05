@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "./catalog";
 import { SITE_URL } from "./site";
 import { PAGE_KEYS, path } from "./i18n";
+import { LINEUP } from "./lineup";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const corp = PAGE_KEYS.flatMap((k) =>
@@ -12,8 +13,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en: `${SITE_URL}${path("en", k)}`, ja: `${SITE_URL}${path("ja", k)}` } },
     })),
   );
+  const lineup = LINEUP.flatMap((p) =>
+    (["en", "ja"] as const).map((lang) => ({
+      url: `${SITE_URL}${path(lang, "lineup")}/${p.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: { en: `${SITE_URL}/lineup/${p.slug}`, ja: `${SITE_URL}/ja/lineup/${p.slug}` } },
+    })),
+  );
   return [
     ...corp,
+    ...lineup,
     { url: `${SITE_URL}/products`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/legal`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },

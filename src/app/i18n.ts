@@ -2,9 +2,9 @@
  * Legacy pages (/products, /legal, /terms, /privacy, /order/thanks) stay English-only. */
 
 export type Lang = "en" | "ja";
-export type PageKey = "home" | "technology" | "research" | "commercialization" | "partnerships" | "about" | "contact";
+export type PageKey = "home" | "technology" | "lineup" | "research" | "commercialization" | "partnerships" | "about" | "contact";
 
-export const PAGE_KEYS: PageKey[] = ["home", "technology", "research", "commercialization", "partnerships", "about", "contact"];
+export const PAGE_KEYS: PageKey[] = ["home", "technology", "lineup", "research", "commercialization", "partnerships", "about", "contact"];
 
 export function path(lang: Lang, key: PageKey): string {
   const base = lang === "ja" ? "/ja" : "";
@@ -12,12 +12,13 @@ export function path(lang: Lang, key: PageKey): string {
   return `${base}/${key}`;
 }
 
-export const NAV_KEYS: PageKey[] = ["technology", "research", "commercialization", "partnerships", "about", "contact"];
+export const NAV_KEYS: PageKey[] = ["technology", "lineup", "research", "commercialization", "partnerships", "about", "contact"];
 
 export const NAV_LABEL: Record<Lang, Record<PageKey, string>> = {
   en: {
     home: "Home",
     technology: "Technology",
+    lineup: "Products",
     research: "R&D",
     commercialization: "Commercialization",
     partnerships: "Partnerships",
@@ -27,6 +28,7 @@ export const NAV_LABEL: Record<Lang, Record<PageKey, string>> = {
   ja: {
     home: "ホーム",
     technology: "技術領域",
+    lineup: "製品開発",
     research: "研究開発",
     commercialization: "事業化",
     partnerships: "事業連携",
