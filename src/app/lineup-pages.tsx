@@ -223,6 +223,38 @@ export function LineupDetailPage({ lang, p }: { lang: Lang; p: LineupProduct }) 
         </section>
       )}
 
+      {p.tables?.map((tb) => (
+        <section key={tb.id} className="fd-section" aria-labelledby={`fd-lp-${tb.id}`}>
+          <div className="fd-wrap">
+            <h2 id={`fd-lp-${tb.id}`} className="fd-h2">{tb.title[lang]}</h2>
+            {tb.lede && <p className="fd-lede">{tb.lede[lang]}</p>}
+            <table className="fd-ltable">
+              <thead><tr><th scope="col">{tb.head[0][lang]}</th><th scope="col">{tb.head[1][lang]}</th></tr></thead>
+              <tbody>
+                {tb.rows.map((row) => <tr key={row.a.en}><th scope="row">{row.a[lang]}</th><td>{row.b[lang]}</td></tr>)}
+              </tbody>
+            </table>
+            {tb.note && <p className="fd-body fd-lnote">{tb.note[lang]}</p>}
+          </div>
+        </section>
+      ))}
+
+      {p.gallery && (
+        <section className="fd-section" aria-labelledby="fd-lp-gallery">
+          <div className="fd-wrap">
+            <h2 id="fd-lp-gallery" className="fd-h2">{t(lang, "Renderings", "完成予想CG")}</h2>
+            <div className="fd-lgallery">
+              {p.gallery.map((g) => (
+                <figure key={g.image.src} className="fd-lhero-fig">
+                  <Image src={g.image} alt={g.alt[lang]} placeholder="blur" sizes="(max-width: 960px) 100vw, 560px" />
+                  <figcaption className="fd-mono">{g.caption[lang]} · {t(lang, "not a built product", "実在の製品ではありません")}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="fd-section" aria-labelledby="fd-lp-use">
         <div className="fd-wrap">
           <p className="fd-label fd-mono">03</p>

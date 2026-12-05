@@ -52,3 +52,7 @@
 @media (max-width: 560px) {
   .fd-root .fd-ltable { display: block; overflow-x: auto; }
 }
+.fd-root .fd-lgallery { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 24px; }
+.fd-root .fd-lgallery img { display: block; width: 100%; height: auto; }
+.fd-root .fd-lnote { margin-top: 16px; color: var(--fd-mid); max-width: 70ch; }
+.fd-root .fd-section .fd-lede + .fd-ltable { margin-top: 24px; }

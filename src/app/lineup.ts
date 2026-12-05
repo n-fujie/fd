@@ -9,6 +9,9 @@ import type { StaticImageData } from "next/image";
 import type { Lang } from "./i18n";
 import xenoMotionImg from "../../public/lineup/fd-xeno-motion.webp";
 import skinImg from "../../public/lineup/fd-skin-01.webp";
+import benchImg from "../../public/lineup/fd-spike-bench.webp";
+import benchInternalImg from "../../public/lineup/fd-spike-bench-internal.webp";
+import benchConnImg from "../../public/lineup/fd-spike-bench-connection.webp";
 
 type L<T = string> = Record<Lang, T>;
 
@@ -38,6 +41,8 @@ export type LineupProduct = {
   layers?: { layer: L; part: L }[];
   layersNote?: L;
   software?: { title: L; lede: L; items: { name: string; d: L }[] };
+  tables?: { id: string; title: L; lede?: L; head: [L, L]; rows: { a: L; b: L }[]; note?: L }[];
+  gallery?: { image: StaticImageData; alt: L; caption: L }[];
   pending: L;
 };
 
@@ -539,6 +544,155 @@ export const LINEUP: LineupProduct[] = [
     pending: {
       en: "Procurement quotes, market demand, processing performance, and manufacturing cost have not been verified. No prototype has been built yet.",
       ja: "調達見積もり、市場需要、処理性能、製造原価は未検証です。試作機はまだ製作していません。",
+    },
+  },
+  {
+    slug: "fd-spike-bench",
+    no: "006",
+    code: "FD-006",
+    name: "FD Spike Bench",
+    tagline: { en: "Compact Neural Performance Analyzer", ja: "小型人工神経回路性能測定・介入実験装置" },
+    summary: {
+      en: "Measures how much power and time an artificial neural circuit consumes, and which configuration makes a particular capacity possible. Where Product 005 is the neural circuit itself, Product 006 is the experimental unit that observes and evaluates that circuit from outside.",
+      ja: "人工神経回路が、どれだけの電力と時間を消費し、どのような構成によって特定の能力を成立させているのかを測定します。Product 005が人工神経回路そのものであるのに対し、006はその回路を外部から観測・評価する実験端末です。",
+    },
+    stage: { en: "Product design concept · prototype validation pending", ja: "製品設計構想 · 試作検証前" },
+    priority: "S",
+    targetPrice: { en: "¥59,800 unit · ¥69,800 full kit (target)", ja: "本体59,800円 · フルセット69,800円（目標）" },
+    image: benchImg,
+    imageAlt: {
+      en: "3D technical rendering of the FD Spike Bench unit: a thin white housing with a long black OLED strip, the FD mark, two USB-C ports, and an event connector.",
+      ja: "FD Spike Bench本体の3D技術CG。細長い黒色OLEDとFDマークを備えた薄型の白い筐体、USB-C端子2つ、イベント端子。",
+    },
+    gallery: [
+      {
+        image: benchInternalImg,
+        alt: { en: "Exploded 3D rendering of FD Spike Bench showing top cover, circuit board, and base.", ja: "FD Spike Benchの分解3D CG。上蓋、回路基板、底面ケース。" },
+        caption: { en: "Internal structure · 3D technical rendering · the board is not a final manufacturing design", ja: "内部構造 · 3D技術CG · 基板は製造用の確定設計ではありません" },
+      },
+      {
+        image: benchConnImg,
+        alt: { en: "3D rendering of FD Spike Bench connected to FD-SNN Core by cables.", ja: "FD Spike BenchとFD-SNN Coreをケーブルで接続した3D CG。" },
+        caption: { en: "Example connection to FD-SNN Core (005) · 3D technical rendering", ja: "FD-SNN Core（005）との接続例 · 3D技術CG" },
+      },
+    ],
+    basics: [
+      { k: { en: "Product number", ja: "製品番号" }, v: { en: "FD-006", ja: "FD-006" } },
+      { k: { en: "Target price (unit)", ja: "本体価格（目標）" }, v: { en: "¥59,800", ja: "59,800円" } },
+      { k: { en: "Target price (full kit)", ja: "フルセット価格（目標）" }, v: { en: "¥69,800", ja: "69,800円" } },
+      { k: { en: "Intended users", ja: "想定顧客" }, v: { en: "University neuroengineering and electrical-engineering labs, neuromorphic-chip companies, robotics developers, low-power AI R&D teams", ja: "大学の神経工学・電気電子工学研究室、ニューロモルフィック半導体企業、ロボット開発企業、低消費電力AIの研究開発部門" } },
+      { k: { en: "Development stage", ja: "開発段階" }, v: { en: "Product design concept · prototype validation pending", ja: "製品設計構想・試作検証前" } },
+    ],
+    kit: [
+      { item: { en: "FD Spike Bench unit", ja: "FD Spike Bench本体" }, qty: 1, role: { en: "Synchronized power and event measurement", ja: "電力・イベント同期測定" } },
+      { item: { en: "FD Reference Load", ja: "FD Reference Load" }, qty: 1, role: { en: "Load for checking the measurement system", ja: "測定系の動作確認用負荷" } },
+      { item: { en: "Small event cable", ja: "小型イベント接続ケーブル" }, qty: 1, role: { en: "Input and output of spike and response signals", ja: "発火・反応信号の入出力" } },
+      { item: { en: "Short USB-C cables", ja: "短型USB-Cケーブル" }, qty: 3, role: { en: "PC, external 5 V supply, and device under test", ja: "PC・外部5V電源・測定対象接続" } },
+      { item: { en: "FD Neural Studio", ja: "FD Neural Studio" }, qty: 1, role: { en: "Observation, intervention, and comparison experiments", ja: "観測・介入・比較実験" } },
+      { item: { en: "Benchmark SDK", ja: "Benchmark SDK" }, qty: 1, role: { en: "Automated tests and research-data export", ja: "自動試験・研究データ出力" } },
+    ],
+    specs: [
+      { k: { en: "Unit size", ja: "本体寸法" }, v: { en: "78 × 52 × 12 mm", ja: "78 × 52 × 12 mm" } },
+      { k: { en: "Weight", ja: "重量" }, v: { en: "65 g or less", ja: "65g以下" } },
+      { k: { en: "Housing", ja: "筐体" }, v: { en: "Matte white · thin aluminium", ja: "マットホワイト・薄型アルミニウム" } },
+      { k: { en: "Display", ja: "ディスプレイ" }, v: { en: "Long, narrow monochrome OLED", ja: "細長いモノクロOLED" } },
+      { k: { en: "Power measurement", ja: "電力測定" }, v: { en: "5 V · 5–1,000 mA", ja: "5V・5〜1,000mA" } },
+      { k: { en: "Power sampling", ja: "電力サンプリング" }, v: { en: "Aiming for 1,000 per second", ja: "1,000回／秒を目標" } },
+      { k: { en: "Digital event inputs", ja: "デジタルイベント入力" }, v: { en: "4 channels", ja: "4チャンネル" } },
+      { k: { en: "Trigger outputs", ja: "トリガー出力" }, v: { en: "2 channels", ja: "2チャンネル" } },
+      { k: { en: "Event time resolution", ja: "イベント時刻分解能" }, v: { en: "Aiming for 1 µs", ja: "1µsを目標" } },
+      { k: { en: "Cooling", ja: "冷却方式" }, v: { en: "Fully fanless", ja: "完全ファンレス" } },
+    ],
+    specNotes: {
+      en: [
+        "All figures are design targets. The unit is slightly larger than Product 005 but designed thin enough for a pocket.",
+        "In the first version, power and devices under test are limited to low-voltage 5 V equipment. High-voltage USB Power Delivery measurement is not supported.",
+        "FD-SNN Core (005) and the external 5 V power supply are sold separately. Exposed boards, large probes, and bulky cases are not used.",
+      ],
+      ja: [
+        "数値はすべて設計目標です。005より一回り大きいものの、ポケットに収納できる薄型設計とします。",
+        "初期版では、電源・測定対象を低電圧の5V機器に限定し、USB Power Deliveryの高電圧測定には対応しません。",
+        "FD-SNN Core（005）と外部5V電源は別売です。むき出しの基板、大型測定プローブ、巨大な収納ケースは使用しません。",
+      ],
+    },
+    tables: [
+      {
+        id: "internals",
+        title: { en: "Internal technology (planned)", ja: "内部技術（予定）" },
+        head: [{ en: "Part or circuit", ja: "部品・回路" }, { en: "Role", ja: "役割" }],
+        rows: [
+          { a: { en: "RP2354A", ja: "RP2354A" }, b: { en: "Measurement and synchronization control", ja: "計測・同期制御" } },
+          { a: { en: "TI INA228", ja: "TI INA228" }, b: { en: "Current, voltage, and energy measurement", ja: "電流・電圧・電力量測定" } },
+          { a: { en: "Precision shunt resistor", ja: "精密シャント抵抗" }, b: { en: "Current sensing", ja: "電流検出" } },
+          { a: { en: "Digital input circuit", ja: "デジタル入力回路" }, b: { en: "Capturing external spike events", ja: "外部発火イベント取得" } },
+          { a: { en: "OLED", ja: "OLED" }, b: { en: "Simple display of measurement status", ja: "測定状態の簡易表示" } },
+          { a: { en: "Over-current protection", ja: "過電流保護回路" }, b: { en: "Protecting power to the device under test", ja: "測定対象への給電保護" } },
+          { a: { en: "USB-C in/out", ja: "USB-C入出力" }, b: { en: "PC, external power, and device under test", ja: "PC接続・外部電源・測定対象接続" } },
+        ],
+        note: {
+          en: "These are existing mass-produced parts chosen for miniaturization. The nominal resolution of a part's ADC is not the effective measurement accuracy of the finished device.",
+          ja: "小型化のために選んだ既存の量産部品です。部品のADCの公称分解能と、完成装置の実効測定精度は異なります。",
+        },
+      },
+      {
+        id: "experiments",
+        title: { en: "Example study", ja: "研究例" },
+        lede: {
+          en: "For example: neurons in a 128-neuron FD-SNN Core are stopped step by step, and changes in discrimination, power consumption, and response speed are measured.",
+          ja: "例えば、128個の仮想ニューロンを持つFD-SNN Coreから段階的にニューロンを停止し、識別能力・消費電力・応答速度がどのように変化するかを測定します。",
+        },
+        head: [{ en: "Condition", ja: "実験条件" }, { en: "What is observed", ja: "観測対象" }],
+        rows: [
+          { a: { en: "All neurons active", ja: "全ニューロン作動" }, b: { en: "Baseline discrimination", ja: "基準識別性能" } },
+          { a: { en: "25% stopped", ja: "25％停止" }, b: { en: "Change in capacity and power", ja: "能力・電力の変化" } },
+          { a: { en: "50% stopped", ja: "50％停止" }, b: { en: "Function retained or lost", ja: "機能保持・失効" } },
+          { a: { en: "75% stopped", ja: "75％停止" }, b: { en: "Remaining response capacity", ja: "残存する反応能力" } },
+          { a: { en: "Sensor exchanged", ja: "センサー交換" }, b: { en: "Change through heterogeneous embodiment", ja: "異種身体化による変化" } },
+          { a: { en: "Ordinary threshold control", ja: "通常の閾値制御" }, b: { en: "Whether using an SNN brings a real benefit", ja: "SNN採用の実質的利益" } },
+        ],
+        note: {
+          en: "The same stimuli are replayed under every condition, with repeated trials. Results are recorded not only when performance improves, but also when an SNN brings no advantage or a function fails.",
+          ja: "すべての条件で同一刺激を再生し、複数回の反復試験を行います。性能が向上する結果だけでなく、SNNを使用する利点がない場合や機能が失効する場合も記録します。",
+        },
+      },
+    ],
+    uses: [
+      { t: { en: "Spike Monitoring", ja: "Spike Monitoring" }, d: { en: "Timing and frequency of spike events.", ja: "発火イベントの時刻・頻度。" } },
+      { t: { en: "Energy Profiling", ja: "Energy Profiling" }, d: { en: "Power consumption and energy per inference.", ja: "消費電力・推論当たりの電力量。" } },
+      { t: { en: "Latency Analysis", ja: "Latency Analysis" }, d: { en: "Delay from stimulus input to response.", ja: "刺激入力から反応までの遅延。" } },
+      { t: { en: "Neural Intervention", ja: "Neural Intervention" }, d: { en: "Stop or change commands to a compatible neural circuit.", ja: "対応する神経回路への停止・変更指令。" } },
+      { t: { en: "Subtraction Test", ja: "Subtraction Test" }, d: { en: "Discrimination before and after neural subtraction.", ja: "神経減算前後の識別性能比較。" } },
+      { t: { en: "Architecture Comparison", ja: "Architecture Comparison" }, d: { en: "Comparison between different SNN configurations.", ja: "異なるSNN構成間の比較。" } },
+      { t: { en: "Conventional Baseline", ja: "Conventional Baseline" }, d: { en: "SNNs compared with ordinary control methods.", ja: "SNNと通常の制御方式の比較。" } },
+      { t: { en: "Automated Benchmark", ja: "Automated Benchmark" }, d: { en: "Repeated trials with identical input.", ja: "同一入力による反復試験。" } },
+      { t: { en: "Data Export", ja: "Data Export" }, d: { en: "Research data in CSV and JSON.", ja: "CSV・JSON形式での研究データ出力。" } },
+    ],
+    flow: {
+      en: ["External 5 V supply", "FD Spike Bench: power measurement and protection", "Device under test (e.g. FD-SNN Core)", "Spike and response events back to the bench", "Synchronized power, timing, and event records", "Comparison in FD Neural Studio · CSV / JSON export"],
+      ja: ["外部5V電源", "FD Spike Bench：電力測定・給電保護", "測定対象（例：FD-SNN Core）", "発火・反応イベントを本体へ入力", "電力・時刻・イベントの同期記録", "FD Neural Studioでの比較 · CSV／JSON出力"],
+    },
+    flowNote: {
+      en: "Intervening in an external neural circuit requires compatible firmware or the SDK. The bench alone cannot directly operate on the internal state of an arbitrary neural circuit.",
+      ja: "外部神経回路への介入には対応ファームウェアまたはSDKが必要です。本製品単体で任意の神経回路の内部状態を直接操作できるわけではありません。",
+    },
+    compareHead: {
+      left: { en: "General measuring equipment", ja: "一般的な計測装置" },
+      right: { en: "FD Spike Bench development policy", ja: "FD Spike Benchの開発方針" },
+    },
+    compare: [
+      { usual: { en: "Current and voltage measurement", ja: "電流・電圧測定" }, ours: { en: "Power measured in sync with neural events", ja: "電力と神経イベントの同期測定" } },
+      { usual: { en: "Digital signal analysis", ja: "デジタル信号解析" }, ours: { en: "Latency from bodily input to response", ja: "身体入力から反応までの遅延測定" } },
+      { usual: { en: "Evaluating a single circuit", ja: "単一回路の評価" }, ours: { en: "Comparison across circuit configurations", ja: "異なる回路構成間の比較" } },
+      { usual: { en: "Observing the operating state", ja: "作動状態の観測" }, ours: { en: "Comparison before and after stopping or subtraction", ja: "作動停止・減算前後の比較" } },
+      { usual: { en: "Acquiring measurement data", ja: "測定データの取得" }, ours: { en: "Experiment support that judges whether a capacity is retained or lost", ja: "能力の保持・失効を自動判定する実験支援" } },
+    ],
+    compareNote: {
+      en: "The aim is to measure not only what an AI can do, but the material and functional conditions of the circuit that sustain it. Research frameworks for benchmarking neuromorphic computing already exist, and dedicated logic analyzers and power analyzers far exceed FD Spike Bench's target measurement performance. FD Spike Bench does not compete on measurement performance: each technology is existing, and the candidate novelty lies in integrating them with an experimental procedure for SNN research. This product connects P/A Institute's research on neural subtraction and total observation to a concrete measuring instrument.",
+      ja: "AIの性能だけではなく、その性能を成立させている回路の物質的・機能的条件を測定します。ニューロモルフィック計算の評価には既に研究基盤が存在し、専用のロジックアナライザーや電力測定器はFD Spike Benchの想定仕様を大幅に上回る測定性能を持ちます。本製品は測定性能を競うものではありません。個々の技術は既存であり、新規性の候補はそれらの統合とSNN研究のための実験手順にあります。P/A Instituteの神経減算・全観測研究を具体的な計測装置へ接続する製品です。",
+    },
+    pending: {
+      en: "Demand research and parts quotations have not been carried out, and measurement accuracy has not been verified. No prototype has been built yet.",
+      ja: "需要調査・部品見積もりは未実施で、測定精度も未検証です。試作機はまだ製作していません。",
     },
   },
 ];
