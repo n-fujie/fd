@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AnnounceBar, SiteHeader, SiteFooter, UpdatesBand, SocialLinks } from "./chrome";
 import { CONTACT_EMAIL, PA_INSTITUTE, SELLER, SITE_URL, SOCIAL, LEGAL_PATH } from "./site";
@@ -12,7 +11,6 @@ import {
 import { CoreArrayDiagram, PatchDiagram, ReconfigDiagram, SnnDiagram, SpikeRaster } from "./visuals";
 import ContactForm from "./ContactForm";
 import HashRedirect from "./HashRedirect";
-import founderPortrait from "../../public/founder/naoto-fujie.webp";
 import "./denko.css";
 import "./research.css";
 import "./film.css";
@@ -732,10 +730,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <aside className="fd-about-person" aria-label={t(lang, "Founder portrait", "創業者の写真")}>
-            <div className="fd-about-photo">
-              <Image src={founderPortrait} alt={t(lang, "Portrait of Naoto Fujie in front of bookshelves", "本棚の前のNaoto Fujieの写真")} placeholder="blur" sizes="(max-width: 960px) 100vw, 420px" />
-            </div>
+          <aside className="fd-about-person" aria-label={t(lang, "Founder", "創業者")}>
             <p className="fd-about-name">Naoto Fujie</p>
             <p className="fd-about-meta">{t(lang, "Founder of P/A Institute · Representative, Godo Kaisha TERRA", "P/A Institute 創設者 · 合同会社TERRA 代表")}</p>
           </aside>
