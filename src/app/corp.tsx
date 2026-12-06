@@ -11,10 +11,13 @@ import {
 import { CoreArrayDiagram, PatchDiagram, ReconfigDiagram, SnnDiagram, SpikeRaster } from "./visuals";
 import ContactForm from "./ContactForm";
 import HashRedirect from "./HashRedirect";
+import { LINEUP } from "./lineup";
+import { fontVars } from "./fonts";
 import "./denko.css";
 import "./research.css";
 import "./film.css";
 import "./corp.css";
+import "./sx.css";
 
 export const t = (lang: Lang, en: string, ja: string) => (lang === "ja" ? ja : en);
 
@@ -105,7 +108,7 @@ export function pageMeta(lang: Lang, key: PageKey): Metadata {
 export function Shell({ lang, page, children, jsonld, altHref }: { lang: Lang; page: PageKey; children: React.ReactNode; jsonld?: object[]; altHref?: string }) {
   const other: Lang = lang === "en" ? "ja" : "en";
   return (
-    <div className="fd-root">
+    <div className={page === "home" ? `fd-root fd-sx ${fontVars}` : "fd-root"}>
       {jsonld?.map((j, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
       ))}
@@ -178,30 +181,52 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} page="home" jsonld={[ORG_JSONLD]}>
       {!ja && <HashRedirect />}
-      <section className="fd-chero" aria-labelledby="fd-hero-h">
-        <div className="fd-wrap fd-chero-grid">
-          <div>
-            <p className="fd-eyebrow fd-mono">FUJIE DENKO / 藤江電工 · {t(lang, "Deep-tech development", "ディープテック開発")}</p>
-            <h1 id="fd-hero-h" className="fd-h1 fd-chero-h">
-              {t(lang, "Neuromorphic engineering, bioelectronics, and heterogeneous neural systems.", "ニューロモルフィック工学、生体電子工学、異種神経システム。")}
+      <section className="fd-sxhero" aria-labelledby="fd-hero-h">
+        <div className="fd-wrap">
+          <p className="fd-mono fd-sxhero-k">
+            <span>FUJIE DENKO / 藤江電工</span>
+            <span>{t(lang, "Deep-tech development", "ディープテック開発")}</span>
+            <span>{t(lang, "Stage: research & development", "段階：研究開発")}</span>
+          </p>
+          <div className="fd-sxhero-row">
+            <h1 id="fd-hero-h" className="fd-sxhero-h">
+              <span className="fd-sxhero-l">{ja ? <>ニューロモルフィック<wbr />工学、</> : "Neuromorphic engineering,"}</span>{" "}
+              <span className="fd-sxhero-r">{ja ? <>生体電子工学、<wbr />異種神経システム。</> : "bioelectronics, and heterogeneous neural systems."}</span>
             </h1>
-            <p className="fd-lede">{IDENTITY[lang]}</p>
-            <p className="fd-body">
-              {t(
-                lang,
-                "Fujie Denko aims to take technology at the boundary of neural computation and electronics from research seed to product: device design, prototyping, manufacturing, funding, and sales. Today the work is at the research and development stage; no product has been released yet.",
-                "Fujie Denkoは、神経計算と電子工学の境界にある技術を、研究シーズから装置設計・試作・製造・資金調達・販売まで一貫して事業化することを目指しています。現在は研究開発段階にあり、発売済みの製品はまだありません。",
-              )}
-            </p>
-            <div className="fd-actions">
-              <Link href={path(lang, "technology")} className="fd-btn fd-btn-primary">{t(lang, "Technology domains", "技術領域を見る")}</Link>
-              <Link href={path(lang, "partnerships")} className="fd-btn fd-btn-ghost">{t(lang, "Partner with us", "事業連携について")}</Link>
+            <figure className="fd-sxframe fd-sxhero-fig">
+              <CoreArrayDiagram label={t(lang, "Schematic diagram of a neuromorphic core array with a pad ring", "パッドリングをもつニューロモルフィック・コアアレイの模式図")} />
+              <figcaption className="fd-mono">{t(lang, "Schematic diagram · not a photograph of hardware", "模式図 · 実機の写真ではありません")}</figcaption>
+            </figure>
+          </div>
+          <div className="fd-sxhero-foot">
+            <p className="fd-sxhero-lede">{IDENTITY[lang]}</p>
+            <div>
+              <p className="fd-body">
+                {t(
+                  lang,
+                  "Fujie Denko aims to take technology at the boundary of neural computation and electronics from research seed to product: device design, prototyping, manufacturing, funding, and sales. Today the work is at the research and development stage; no product has been released yet.",
+                  "Fujie Denkoは、神経計算と電子工学の境界にある技術を、研究シーズから装置設計・試作・製造・資金調達・販売まで一貫して事業化することを目指しています。現在は研究開発段階にあり、発売済みの製品はまだありません。",
+                )}
+              </p>
+              <div className="fd-actions">
+                <Link href={path(lang, "technology")} className="fd-btn fd-btn-primary">{t(lang, "Technology domains", "技術領域を見る")}</Link>
+                <Link href={path(lang, "partnerships")} className="fd-btn fd-btn-ghost">{t(lang, "Partner with us", "事業連携について")}</Link>
+              </div>
             </div>
           </div>
-          <figure className="fd-chero-fig">
-            <CoreArrayDiagram label={t(lang, "Schematic diagram of a neuromorphic core array with a pad ring", "パッドリングをもつニューロモルフィック・コアアレイの模式図")} />
-            <figcaption className="fd-mono">{t(lang, "Schematic diagram · not a photograph of hardware", "模式図 · 実機の写真ではありません")}</figcaption>
-          </figure>
+        </div>
+      </section>
+
+      {/* Figures: counted from the site's own data, never estimates */}
+      <section className="fd-sxstats" aria-label={t(lang, "Fujie Denko in figures", "数字で見るFujie Denko")}>
+        <div className="fd-wrap">
+          <dl className="fd-sxstats-list">
+            <div><dt className="fd-mono">{t(lang, "Technology domains", "技術領域")}</dt><dd>{DOMAINS.length}</dd></div>
+            <div><dt className="fd-mono">{t(lang, "Products in development", "開発中の製品")}</dt><dd>{LINEUP.length}</dd></div>
+            <div><dt className="fd-mono">{t(lang, "Products released", "発売済みの製品")}</dt><dd>0</dd></div>
+            <div><dt className="fd-mono">{t(lang, "Hardware implemented", "実装済みハードウェア")}</dt><dd>0</dd></div>
+          </dl>
+          <p className="fd-mono fd-sxstats-note">{t(lang, "As of December 2026. Zero means zero: nothing here is a sales or manufacturing record.", "2026年12月時点。0は文字どおり0で、販売・製造の実績はまだありません。")}</p>
         </div>
       </section>
 
