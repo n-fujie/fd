@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnnounceBar, SiteHeader, SiteFooter } from "@/app/chrome";
 import { CONTACT_EMAIL, mailto } from "@/app/site";
 import "@/app/denko.css";
+import { ROOT_CLASS } from "@/app/fonts";
 
 /* Destination of the Stripe Payment Link confirmation redirect.
  * Set manually in Stripe: https://fujiedenko.platodesignlab.com/order/thanks */
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function OrderThanks() {
   return (
-    <div className="fd-root">
+    <div className={ROOT_CLASS}>
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />

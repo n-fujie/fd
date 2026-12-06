@@ -5,6 +5,7 @@ import { CATEGORIES, PRODUCTS, productsIn } from "@/app/catalog";
 import { SITE_URL } from "@/app/site";
 import "@/app/denko.css";
 import "@/app/film.css";
+import { ROOT_CLASS } from "@/app/fonts";
 
 const TITLE = "Concept Archive | FUJIE DENKO";
 const DESCRIPTION =
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="fd-root">
+    <div className={ROOT_CLASS}>
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />

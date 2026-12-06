@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AnnounceBar, SiteHeader, SiteFooter } from "@/app/chrome";
 import { CONTACT_EMAIL, SELLER, SITE_URL, LEGAL_PATH } from "@/app/site";
 import "@/app/denko.css";
+import { ROOT_CLASS } from "@/app/fonts";
 
 export const metadata: Metadata = {
   title: { absolute: "Legal Notice | FUJIE DENKO" },
@@ -32,7 +33,7 @@ const ROWS: { k: string; v: ReactNode }[] = [
 
 export default function LegalNotice() {
   return (
-    <div className="fd-root">
+    <div className={ROOT_CLASS}>
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />

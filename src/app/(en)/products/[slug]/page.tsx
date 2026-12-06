@@ -6,6 +6,7 @@ import { AnnounceBar, SiteHeader, SiteFooter, ProductGrid, StageBadge, PriceLine
 import { PRODUCTS, STAGE_NOTE, categoryName, getProduct, isPurchasable, stripeUrl } from "@/app/catalog";
 import { SITE_URL, LEGAL_PATH, mailto } from "@/app/site";
 import "@/app/denko.css";
+import { ROOT_CLASS } from "@/app/fonts";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -41,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
   const buyUrl = stripeUrl(p);
 
   return (
-    <div className="fd-root">
+    <div className={ROOT_CLASS}>
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />

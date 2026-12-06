@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { AnnounceBar, SiteHeader, SiteFooter } from "./chrome";
+import { ROOT_CLASS } from "@/app/fonts";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
@@ -17,7 +18,7 @@ export function LegalDoc({
   sections: LegalSection[];
 }) {
   return (
-    <div className="fd-root">
+    <div className={ROOT_CLASS}>
       <a href="#fd-main" className="fd-skip">Skip to content</a>
       <AnnounceBar />
       <SiteHeader />

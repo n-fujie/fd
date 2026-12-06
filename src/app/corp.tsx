@@ -12,12 +12,11 @@ import { CoreArrayDiagram, PatchDiagram, ReconfigDiagram, SnnDiagram, SpikeRaste
 import ContactForm from "./ContactForm";
 import HashRedirect from "./HashRedirect";
 import { LINEUP } from "./lineup";
-import { fontVars } from "./fonts";
+import { ROOT_CLASS } from "./fonts";
 import "./denko.css";
 import "./research.css";
 import "./film.css";
 import "./corp.css";
-import "./sx.css";
 
 export const t = (lang: Lang, en: string, ja: string) => (lang === "ja" ? ja : en);
 
@@ -108,7 +107,7 @@ export function pageMeta(lang: Lang, key: PageKey): Metadata {
 export function Shell({ lang, page, children, jsonld, altHref }: { lang: Lang; page: PageKey; children: React.ReactNode; jsonld?: object[]; altHref?: string }) {
   const other: Lang = lang === "en" ? "ja" : "en";
   return (
-    <div className={page === "home" ? `fd-root fd-sx ${fontVars}` : "fd-root"}>
+    <div className={ROOT_CLASS}>
       {jsonld?.map((j, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
       ))}
