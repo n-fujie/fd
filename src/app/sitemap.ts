@@ -4,6 +4,8 @@ import { SITE_URL } from "./site";
 import { PAGE_KEYS, path } from "./i18n";
 import { LINEUP } from "./lineup";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const corp = PAGE_KEYS.flatMap((k) =>
     (["en", "ja"] as const).map((lang) => ({

@@ -13,6 +13,7 @@ const csp = [
 ].join("; ");
 
 module.exports = {
+  output: "export",
   poweredByHeader: false,
   async redirects() {
     return [

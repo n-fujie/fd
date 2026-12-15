@@ -746,7 +746,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div>
             <h2 id="fd-fo-h" className="fd-h2">{t(lang, "Founder", "創業者")}</h2>
             <p className="fd-body">
-              {t(lang, "Naoto Fujie is an independent researcher, founder of P/A Institute, and representative of Godo Kaisha TERRA. His philosophical and theoretical work is published through P/A Institute and Plato Design Lab.", "Naoto Fujieは独立研究者で、P/A Instituteの創設者、合同会社TERRAの代表者です。哲学・理論研究はP/A InstituteおよびPlato Design Labを通じて公開しています。")}
+              {t(lang, "Naoto Fujie is a theorist and philosophical author, founder of P/A Institute, and representative of Godo Kaisha TERRA. His theoretical work is published through P/A Institute and Plato Design Lab.", "Naoto Fujieは理論家・哲学的著者であり、P/A Instituteの創設者、合同会社TERRAの代表者です。理論研究はP/A InstituteおよびPlato Design Labを通じて公開しています。")}
             </p>
             <ul className="fd-founder-links">
               {FOUNDER_LINKS.map((l) => (
