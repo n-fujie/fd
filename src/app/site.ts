@@ -13,7 +13,7 @@ export const SITE_URL = "https://fujiedenko.painstitute.io";
 
 /** Contact address specified by the owner (2026-11-15). */
 export const CONTACT_EMAIL = "platodesign@icloud.com";
-export const PLATO_SITE = "https://www.platodesignlab.com";
+export const PLATO_SITE = "https://www.painstitute.io";
 
 /** Operating entity (confirmed by the owner, 2026-11-13). */
 export const OPERATING_ENTITY_LEGAL_NAME: string | null = "Godo Kaisha TERRA";
@@ -28,7 +28,7 @@ export const SELLER = {
 };
 
 /** P/A Institute is presented on Naoto Fujie's research website. */
-export const PA_INSTITUTE = { name: "P/A Institute", href: "https://www.platodesignlab.com/" };
+export const PA_INSTITUTE = { name: "P/A Institute", href: "https://www.painstitute.io/" };
 
 export const LEGAL_PATH = "/legal";
 

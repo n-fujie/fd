@@ -170,7 +170,7 @@ const ORG_JSONLD = {
   email: CONTACT_EMAIL,
   knowsAbout: DOMAINS.map((d) => d.name.en),
   sameAs: SOCIAL.map((s) => s.href),
-  founder: { "@type": "Person", name: "Naoto Fujie", url: "https://www.platodesignlab.com" },
+  founder: { "@type": "Person", name: "Naoto Fujie", url: "https://www.painstitute.io" },
   parentOrganization: { "@type": "Organization", name: SELLER.nameEn, alternateName: SELLER.name },
 };
 

@@ -453,7 +453,7 @@ export const FOUNDATION: { name: string; href?: string }[] = [
 ];
 
 export const FOUNDER_LINKS = [
-  { label: "Research website", href: "https://www.platodesignlab.com/about" },
+  { label: "Research website", href: "https://www.painstitute.io/about" },
   { label: "PhilPeople", href: "https://philpeople.org/profiles/naoto-fujie" },
   { label: "ORCID", href: "https://orcid.org/0009-0003-0435-181X" },
   { label: "X @naotofujie", href: "https://x.com/naotofujie" },
