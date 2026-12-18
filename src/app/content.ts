@@ -445,7 +445,7 @@ export const FOUNDATION: { name: string; href?: string }[] = [
   { name: "Operational-Shape Realism" },
   { name: "Xenoscience" },
   { name: "Xenophysics" },
-  { name: "Xeno Ziran Simulator", href: "https://ziran-xeno-simulator.vercel.app/" },
+  { name: "Xeno Ziran Simulator" },
   { name: "Comparative Operational Morphology" },
   { name: "Xeno-Lamarck" },
   { name: "Operisma" },
