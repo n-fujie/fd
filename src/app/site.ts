@@ -9,7 +9,7 @@
  * funding, or performance figures. Label every result with its evidence level.
  */
 
-export const SITE_URL = "https://fujiedenko.platodesignlab.com";
+export const SITE_URL = "https://fujiedenko.painstitute.io";
 
 /** Contact address specified by the owner (2026-11-15). */
 export const CONTACT_EMAIL = "platodesign@icloud.com";

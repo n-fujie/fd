@@ -1,6 +1,6 @@
 # FUJIE DENKO — Official Site
 
-Source for **https://fujiedenko.platodesignlab.com/**: the FUJIE DENKO (藤江電工) site.
+Source for **https://fujiedenko.painstitute.io/**: the FUJIE DENKO (藤江電工) site.
 
 **Embodied SNN & Electronic Skin Research**: independent research & engineering in tactile sensing, embodied spiking neural networks, and sensor reconfiguration (repositioned 2026-11-15; previous site kept at git tag `backup/pre-repositioning-2026-11-15`).
 FUJIE DENKO is at the research & prototyping stage. FD-01 is a concept-stage initiative, not a product.
@@ -45,7 +45,7 @@ Every catalog item currently has `stage: "concept"` and `price: null`, so it sho
 
 Checkout uses **Stripe Payment Links** (same pattern as platodesignlab.com Return Audit). For each product to sell:
 
-1. In Stripe, create a Payment Link for the product. Set its confirmation redirect to `https://fujiedenko.platodesignlab.com/order/thanks`.
+1. In Stripe, create a Payment Link for the product. Set its confirmation redirect to `https://fujiedenko.painstitute.io/order/thanks`.
 2. In Vercel (project `fd`), add the env var `NEXT_PUBLIC_STRIPE_URL_<SLUG>` with the link, e.g. `NEXT_PUBLIC_STRIPE_URL_OBSERVATION_RACK`.
 3. In `catalog.ts`, set the product's `stage: "available"` and `price`, then push.
 

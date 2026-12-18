@@ -6,7 +6,7 @@ import "@/app/denko.css";
 import { ROOT_CLASS } from "@/app/fonts";
 
 /* Destination of the Stripe Payment Link confirmation redirect.
- * Set manually in Stripe: https://fujiedenko.platodesignlab.com/order/thanks */
+ * Set manually in Stripe: https://fujiedenko.painstitute.io/order/thanks */
 
 export const metadata: Metadata = {
   title: { absolute: "Order Received | FUJIE DENKO" },

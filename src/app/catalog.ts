@@ -908,7 +908,7 @@ export const HERO_IMAGE = systemFamily;
  * email (Order inquiry / Notify me). Concept items can never be paid for.
  *
  * Stripe Payment Link confirmation redirect must be set manually in Stripe to:
- *   https://fujiedenko.platodesignlab.com/order/thanks
+ *   https://fujiedenko.painstitute.io/order/thanks
  * This code only creates the destination page.
  */
 export function stripeEnvName(slug: string) {

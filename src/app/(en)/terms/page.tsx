@@ -24,7 +24,7 @@ const SECTIONS: LegalSection[] = [
     title: "Overview",
     body: (
       <p>
-        These terms apply to every order and pre-order placed through fujiedenko.platodesignlab.com. By placing an
+        These terms apply to every order and pre-order placed through fujiedenko.painstitute.io. By placing an
         order you agree to them. Nothing in these terms limits rights you have under the mandatory consumer law of
         the country where you live.
       </p>

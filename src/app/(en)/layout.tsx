@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fujiedenko.platodesignlab.com"),
+  metadataBase: new URL("https://fujiedenko.painstitute.io"),
   openGraph: { images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
 };
