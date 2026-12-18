@@ -43,7 +43,7 @@ npm run build
 
 Every catalog item currently has `stage: "concept"` and `price: null`, so it shows "Not yet for sale" and a "Notify me" email button.
 
-Checkout uses **Stripe Payment Links** (same pattern as platodesignlab.com Return Audit). For each product to sell:
+Checkout uses **Stripe Payment Links** (same pattern as the Plato Design Lab Return Audit). For each product to sell:
 
 1. In Stripe, create a Payment Link for the product. Set its confirmation redirect to `https://fujiedenko.painstitute.io/order/thanks`.
 2. In Vercel (project `fd`), add the env var `NEXT_PUBLIC_STRIPE_URL_<SLUG>` with the link, e.g. `NEXT_PUBLIC_STRIPE_URL_OBSERVATION_RACK`.

@@ -898,7 +898,7 @@ export const PRODUCTS: Product[] = [
 export const HERO_IMAGE = systemFamily;
 
 /* ─── Stripe Payment Links ────────────────────────────────────────────────
- * Same pattern as platodesignlab.com Return Audit: one Stripe Payment Link
+ * Same pattern as the Plato Design Lab Return Audit: one Stripe Payment Link
  * per product, read from an env var at build time.
  *
  *   NEXT_PUBLIC_STRIPE_URL_<SLUG>   e.g. NEXT_PUBLIC_STRIPE_URL_OBSERVATION_RACK
