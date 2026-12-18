@@ -14,6 +14,8 @@ const csp = [
 
 module.exports = {
   output: "export",
+  // Static export has no image optimizer: serve the files as they are.
+  images: { unoptimized: true },
   poweredByHeader: false,
   async redirects() {
     return [
