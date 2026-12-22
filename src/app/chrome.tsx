@@ -21,15 +21,15 @@ export function AnnounceBar({ lang = "en" }: { lang?: Lang }) {
   );
 }
 
-/** Header. `alt` is the same page in the other language (English-only pages fall back to the Japanese home). */
+/** Header. Japanese pages link back to `alt`, the same page in English; English pages carry no language switch. */
 export function SiteHeader({ lang = "en", alt }: { lang?: Lang; alt?: string }) {
   const items = nav(lang);
-  const other = alt ?? (lang === "en" ? "/ja" : "/");
+  const other = alt ?? "/";
   return (
     <header className="fd-header">
       <div className="fd-wrap fd-header-inner">
         <Link href={path(lang, "home")} className="fd-brand" aria-label={lang === "ja" ? "Fujie Denko ホーム" : "Fujie Denko — home"}>
-          <Image src={fdMark} alt="" className="fd-brand-mark" priority sizes="56px" />
+          <Image src={fdMark} alt="" className="fd-brand-mark" priority decoding="sync" sizes="56px" />
           <span className="fd-brand-word">FUJIE DENKO</span>
         </Link>
         <nav aria-label={lang === "ja" ? "メインメニュー" : "Main"} className="fd-nav">
@@ -40,10 +40,8 @@ export function SiteHeader({ lang = "en", alt }: { lang?: Lang; alt?: string }) 
           </ul>
         </nav>
         <div className="fd-header-cta">
-          <a href={other} className="fd-lang" hrefLang={lang === "en" ? "ja" : "en"} lang={lang === "en" ? "ja" : "en"}>
-            {lang === "en" ? "日本語" : "English"}
-          </a>
-          <MobileMenu items={[...items, { label: lang === "en" ? "日本語" : "English", href: other }]} label={lang === "ja" ? "メニュー" : "Menu"} />
+          {lang === "ja" && <a href={other} className="fd-lang" hrefLang="en" lang="en">English</a>}
+          <MobileMenu items={lang === "ja" ? [...items, { label: "English", href: other }] : items} label={lang === "ja" ? "メニュー" : "Menu"} />
         </div>
       </div>
     </header>

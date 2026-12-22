@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { AnnounceBar, SiteHeader, SiteFooter, UpdatesBand, SocialLinks } from "./chrome";
+import { AnnounceBar, ProductGrid, SiteHeader, SiteFooter, UpdatesBand, SocialLinks } from "./chrome";
+import { PRODUCTS } from "./catalog";
+import { LineupCard } from "./lineup-pages";
 import { CONTACT_EMAIL, PA_INSTITUTE, SELLER, SITE_URL, SOCIAL, LEGAL_PATH } from "./site";
 import { type Lang, type PageKey, NAV_LABEL, path } from "./i18n";
 import {
@@ -8,7 +11,7 @@ import {
   NOT_CLAIMED, ORGS, PAPERS, PROJECTS, RECORD, ROLES, STAGE_LABEL, STATUS_LABEL, THEMES,
   type Level, type Status,
 } from "./content";
-import { CoreArrayDiagram, PatchDiagram, ReconfigDiagram, SnnDiagram, SpikeRaster } from "./visuals";
+import { PatchDiagram, ReconfigDiagram, SnnDiagram, SpikeRaster } from "./visuals";
 import ContactForm from "./ContactForm";
 import HashRedirect from "./HashRedirect";
 import { LINEUP } from "./lineup";
@@ -175,6 +178,29 @@ const ORG_JSONLD = {
 };
 
 /* ═══ Home ═══════════════════════════════════════════════════════════════ */
+/** Concept images and line-up products shown on the home page. */
+const concept = (slug: string) => PRODUCTS.find((p) => p.slug === slug)!;
+const HOME_CONCEPTS = [
+  "flexible-tactile-patch", "robotic-fingertip-module", "exchangeable-pad-gripper", "tactile-pad-array-interface",
+  "tactile-robotic-hand", "forearm-interface-system", "instrumented-sensor-vest", "system-family",
+];
+
+function Film({ id, src, title, caption }: { id: string; src: string; title: string; caption: string }) {
+  return (
+    <section id={id} className="fd-film" aria-labelledby={`${id}-h`}>
+      <div className="fd-wrap">
+        <h2 id={`${id}-h`} className="fd-film-h">{title}</h2>
+        <figure className="fd-film-frame">
+          <video controls muted playsInline preload="none" poster={`/video/${src}-poster.jpg`} aria-labelledby={`${id}-h`} aria-describedby={`${id}-cap`}>
+            <source src={`/video/${src}-720p.mp4`} type="video/mp4" />
+          </video>
+          <figcaption id={`${id}-cap`} className="fd-mono">{caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function HomePage({ lang }: { lang: Lang }) {
   const ja = lang === "ja";
   return (
@@ -193,8 +219,15 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span className="fd-sxhero-r">{ja ? <>生体電子工学、<wbr />異種神経システム。</> : "bioelectronics, and heterogeneous neural systems."}</span>
             </h1>
             <figure className="fd-sxframe fd-sxhero-fig">
-              <CoreArrayDiagram label={t(lang, "Schematic diagram of a neuromorphic core array with a pad ring", "パッドリングをもつニューロモルフィック・コアアレイの模式図")} />
-              <figcaption className="fd-mono">{t(lang, "Schematic diagram · not a photograph of hardware", "模式図 · 実機の写真ではありません")}</figcaption>
+              <Image
+                src={concept("fingertip-skin-sleeve").image}
+                alt={t(lang, "Concept visualization of a thin clear tactile sleeve on a fingertip, with metal pads, gold traces, and a small readout board", "金属パッド、金の配線、小型読み出し基板を備え、指先に装着した薄い透明な触覚スリーブの完成予想CG")}
+                placeholder="blur"
+                priority
+                decoding="sync"
+                sizes="(max-width: 960px) 100vw, 560px"
+              />
+              <figcaption className="fd-mono">{t(lang, "Concept visualization · not a built device", "完成予想CG · 実機の写真ではありません")}</figcaption>
             </figure>
           </div>
           <div className="fd-sxhero-foot">
@@ -215,6 +248,38 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <Film
+        id="lineup-film"
+        src="fd-promo"
+        title={t(lang, "The FD concepts on film", "映像で見るFDの構想")}
+        caption={t(lang, "All devices shown are concept visualizations · Not built, not tested, not for sale", "映像の装置はすべて完成予想CGです · 未製作・未試験・非売品")}
+      />
+
+      {/* Products */}
+      <section className="fd-section" aria-labelledby="fd-prod-h">
+        <div className="fd-wrap">
+          <p className="fd-label fd-mono">{t(lang, "PRODUCTS", "製品開発")}</p>
+          <div className="fd-rhead">
+            <h2 id="fd-prod-h" className="fd-h2">{t(lang, "Products in development", "開発中の製品")}</h2>
+            <p className="fd-body">{t(lang, "Design concepts with target specifications and prices. Nothing is for sale yet.", "仕様と価格は目標値の設計構想です。販売中の製品はまだありません。")}</p>
+          </div>
+          <ul className="fd-lgrid fd-sxprod">
+            {LINEUP.filter((p) => p.image).map((p) => <li key={p.slug}><LineupCard lang={lang} p={p} /></li>)}
+          </ul>
+          <p className="fd-legend fd-mono"><Link href={path(lang, "lineup")}>{t(lang, `All ${LINEUP.length} products →`, `全${LINEUP.length}製品を見る →`)}</Link></p>
+          <h3 className="fd-sxconcepts-h">{t(lang, "Concept images", "コンセプト画像")}</h3>
+          <ProductGrid products={HOME_CONCEPTS.map(concept)} />
+          <p className="fd-legend fd-mono"><Link href="/products">{t(lang, "All concept images →", "コンセプト画像をすべて見る（英語）→")}</Link></p>
+        </div>
+      </section>
+
+      <Film
+        id="snn-film"
+        src="fd-snn"
+        title={t(lang, "Spikes, not frames", "フレームではなく、スパイクで")}
+        caption={t(lang, "Device images are concept renderings, not built devices · Signal scenes are toy-simulation illustrations, not measured data · Hardware validation pending", "装置は完成予想CGで、実機ではありません · 信号の場面は簡易シミュレーションによる図解で、実測データではありません · ハードウェア検証は未実施")}
+      />
 
       {/* Figures: counted from the site's own data, never estimates */}
       <section className="fd-sxstats" aria-label={t(lang, "Fujie Denko in figures", "数字で見るFujie Denko")}>
